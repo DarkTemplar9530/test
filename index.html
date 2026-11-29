@@ -110,7 +110,6 @@
             animation: fadeIn 0.25s ease-out;
         }
 
-        /* --- Переключатель режима интерфейса --- */
         .ui-mode-bar {
             display: flex;
             justify-content: space-between;
@@ -151,7 +150,6 @@
             font-weight: 600;
         }
 
-        /* --- Помощник подбора (Упрощённый интерфейс) --- */
         .wizard-question-box {
             text-align: center;
             margin: 10px 0 18px 0;
@@ -270,7 +268,6 @@
             padding: 0;
         }
 
-        /* --- Модальное окно выбора интерфейса --- */
         .ui-modal-overlay {
             position: fixed;
             inset: 0;
@@ -564,7 +561,6 @@
         })();
     </script>
 
-    <!-- Модальное окно выбора интерфейса при первом входе -->
     <div id="ui-choice-modal" class="ui-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ui-modal-title">
         <div class="ui-modal">
             <h2 id="ui-modal-title">Какой интерфейс предпочитаете?</h2>
@@ -670,17 +666,12 @@
     (() => {
         'use strict';
 
-        const data = {
+    const data = {
             "Windows": {
-                "Оригинальные образы Windows [MSDN & VLSC] (17.11.2026)": {
+                "Оригинальные образы Windows [MSDN & VLSC] (23.11.2026)": {
                     "Windows XP": {
                         "32-bit": {
-                            "SP3 Professional OEM Refresh": {
-                                "Windows XP SP3 Pro OEM Refresh [32-bit] [Русский]": "https://disk.yandex.ru/d/sA_W1Ee-1Yl2zw"
-                            },
-                            "SP3 Professional Volume": {
-                                "Windows XP SP3 Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/DpH470MIyxXteA"
-                            }
+                            "Windows XP SP3 Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/EpFEw76fsqiPPQ"
                         },
                         "64-bit": {
                             "Windows XP SP2 Pro Volume [64-bit] [English]": "https://disk.yandex.ru/d/LCkIaGJeSoeeYw"
@@ -768,17 +759,17 @@
                             },
                             "Enterprise": {
                                 "32-bit": {
-                                    "Windows 7 Enterprise SP1 U [32-bit] [Русский]": "https://disk.yandex.ru/d/4e7zKl__UeorTw"
+                                    "Windows 7 SP1 U Enterprise [32-bit] [Русский]": "https://disk.yandex.ru/d/4e7zKl__UeorTw"
                                 },
                                 "64-bit": {
-                                    "Windows 7 Enterprise SP1 U [64-bit] [Русский]": "https://disk.yandex.ru/d/JPuF5hRvbKXEqQ"
+                                    "Windows 7 SP1 U Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/JPuF5hRvbKXEqQ"
                                 }
                             },
                             "Server 2008 R2 SP1 Volume": {
                                 "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/_p7_Izc0h-rL5Q"
                             }
                         },
-                        "25.9.10": {
+                        "26.1.15": {
                             "Professional Volume": {
                                 "32-bit": {
                                     "Windows 7 SP1 U Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/6DPNU-Q5JAdP6Q"
@@ -797,10 +788,10 @@
                             },
                             "Enterprise": {
                                 "32-bit": {
-                                    "Windows 7 Enterprise SP1 U [32-bit] [Русский]": "https://disk.yandex.ru/d/2CP8m9UybQPO8A"
+                                    "Windows 7 SP1 U Enterprise [32-bit] [Русский]": "https://disk.yandex.ru/d/2CP8m9UybQPO8A"
                                 },
                                 "64-bit": {
-                                    "Windows 7 Enterprise SP1 U [64-bit] [Русский]": "https://disk.yandex.ru/d/pNTJ4wW3Sj-E3w"
+                                    "Windows 7 SP1 U Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/pNTJ4wW3Sj-E3w"
                                 }
                             },
                             "Server 2008 R2 SP1 Volume": {
@@ -877,7 +868,7 @@
                                 "Windows 10 22H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/uevi48MMz57RWA"
                             }
                         },
-                        "Business Edition (Бизнес издания)": {
+                        "Business Edition (Бизнес-издания)": {
                             "32-bit": {
                                 "Windows 10 22H2 [32-bit] [Русский]": "https://disk.yandex.ru/d/dm2DOUiSSuBANw"
                             },
@@ -894,7 +885,7 @@
                             "Consumer Edition (Потребительское издание)": {
                                 "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/ej_Q3TpkUeLclQ"
                             },
-                            "Business Edition (Бизнес издания)": {
+                            "Business Edition (Бизнес-издания)": {
                                 "64-bit": {
                                     "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/c0NQ6-Qbq6ypDA"
                                 },
@@ -907,7 +898,7 @@
                             "Consumer Edition (Потребительское издание)": {
                                 "Windows 11 23H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/JPMWfPNhdM_agQ"
                             },
-                            "Business Edition (Бизнес издания)": {
+                            "Business Edition (Бизнес-издания)": {
                                 "64-bit": {
                                     "Windows 11 23H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/0x0A14o5bLutgg"
                                 },
@@ -925,7 +916,7 @@
                                     "Windows 11 26H1 [ARM64] [Русский]": "https://disk.yandex.ru/d/Cgr7Xls4IYyaWA"
                                 }
                             },
-                            "Business Edition (Бизнес издания)": {
+                            "Business Edition (Бизнес-издания)": {
                                 "64-bit": {
                                     "Windows 11 26H1 [64-bit] [Русский]": "https://disk.yandex.ru/d/sa3cYS5UP92O1Q"
                                 },
@@ -943,7 +934,7 @@
                                     "Windows 11 26H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/LjCnyAkjGa5vyQ"
                                 }
                             },
-                            "Business Edition (Бизнес издания)": {
+                            "Business Edition (Бизнес-издания)": {
                                 "64-bit": {
                                     "Windows 11 26H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/lvpgXGy4FWOwug"
                                 },
@@ -1057,20 +1048,56 @@
                         }
                     },
                     "Windows Server": {
-                        "2008 R2 SP1 Volume": {
-                            "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/o_djznmq3a65-A"
+                        "Server 2003 R2 SP2 VL": {
+                            "Standard": {
+                                "32-bit": {
+                                    "Windows Server 2003 Standard R2 SP2 VL [32-bit] [Русский]": "https://disk.yandex.ru/d/gLhv9MfZZWjZzQ"
+                                },
+                                "64-bit": {
+                                    "Windows Server 2003 Standard R2 SP2 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/RGrZb3T3FQFFsg"
+                                }
+                            },
+                            "Enterprise": {
+                                "32-bit": {
+                                    "Windows Server 2003 Enterprise R2 SP2 VL [32-bit] [Русский]": "https://disk.yandex.ru/d/GmK82InQ1NS4rQ"
+                                },
+                                "64-bit": {
+                                    "Windows Server 2003 Enterprise R2 SP2 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/XXskWshboaQFUg"
+                                }
+                            }
+                        },
+                        "Server 2008": {
+                            "SP2": {
+                                "32-bit": {
+                                    "Windows Server 2008 SP2 [32-bit] [Русский]": "https://disk.yandex.ru/d/BYeAQFK8Fe4GUw"
+                                },
+                                "64-bit": {
+                                    "Windows Server 2008 SP2 [64-bit] [Русский]": "https://disk.yandex.ru/d/sPXl_sD3JphW6A"
+                                }
+                            },
+                            "R2 SP1 Volume": {
+                                "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/EN3griI5If-idQ"
+                            }
+                        },
+                        "Server 2012": {
+                            "Volume": {
+                                "Windows Server 2012 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/tntEOy5gZXe-jg"
+                            },
+                            "R2 UP3 Volume": {
+                                "Windows Server 2012 R2 UP3 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/68YP2jsQh1sV6w"
+                            }
+                        },
+                        "Server 2016": {
+                            "Windows Server 2016 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/1WAMYqFfW7NmXw"
                         },
                         "Server 2019": {
-                            "Windows Server 2019 [64-bit] [Русский]": "https://disk.yandex.ru/d/R9nPGdVP_622SA"
+                            "Windows Server 2019 [64-bit] [Русский]": "https://disk.yandex.ru/d/LKOIIOm33KCfpQ"
                         },
                         "Server 2022": {
-                            "Windows Server 2022 (21H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/MGpwZnF8rEycEw"
-                        },
-                        "23H2": {
-                            "Windows Server 23H2 [64-bit] [Мультиязычный]": "https://disk.yandex.ru/d/fHfk5t91q120pw"
+                            "Windows Server 2022 (21H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/92KPXu6sQINtKg"
                         },
                         "Server 2025": {
-                            "Windows Server 2025 (24H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/zwdEYScdUlP7xQ"
+                            "Windows Server 2025 (24H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/8gIdE0G88jqjLA"
                         }
                     }
                 },
@@ -1090,18 +1117,18 @@
                         "21H2": {
                             "Home, HSL": {
                                 "64-bit": {
-                                    "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/1n12kBoZ3X64lA"
+                                    "Windows 11 21H2 Home, HSL [64-bit] [Русский]": "https://disk.yandex.ru/d/1n12kBoZ3X64lA"
                                 },
                                 "ARM64": {
-                                    "Windows 11 21H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/nqho9T0jQudXIg"
+                                    "Windows 11 21H2 Home, HSL [ARM64] [Русский]": "https://disk.yandex.ru/d/nqho9T0jQudXIg"
                                 }
                             },
                             "Pro, Education, Enterprise": {
                                 "64-bit": {
-                                    "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/HQ4tnOXBBR2aUA"
+                                    "Windows 11 21H2 Pro, Education, Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/HQ4tnOXBBR2aUA"
                                 },
                                 "ARM64": {
-                                    "Windows 11 21H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/BNZ1T-JD1kNiCA"
+                                    "Windows 11 21H2 Pro, Education, Enterprise [ARM64] [Русский]": "https://disk.yandex.ru/d/BNZ1T-JD1kNiCA"
                                 }
                             }
                         },
@@ -1139,24 +1166,18 @@
                         }
                     },
                     "Windows Server": {
-                        "21H2": {
+                        "Server 2022 (21H2)": {
                             "Windows Server 2022 (21H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/Nc18qrZzv1GWSQ"
                         },
-                        "22H2": {
-                            "Windows Server 22H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/KclUmGEuXHnEKw"
-                        },
-                        "23H2": {
-                            "Windows Server 23H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/5cxartF_MJCd4g"
-                        },
-                        "24H2": {
+                        "Server 2025 (24H2)": {
                             "Windows Server 2025 (24H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/RLG76WSubW-CRA"
                         },
-                        "24H2 Beta": {
+                        "Insider Preview": {
                             "64-bit": {
-                                "Windows Server 2025 (24H2) Beta [64-bit] [Русский]": "https://disk.yandex.ru/d/Uqp60lAWWES4IA"
+                                "Windows Server Insider Preview [64-bit] [Русский]": "https://disk.yandex.ru/d/Uqp60lAWWES4IA"
                             },
                             "ARM64": {
-                                "Windows Server 2025 (24H2) Beta [ARM64] [Русский]": "https://disk.yandex.ru/d/48W9gTkxLM0X5Q"
+                                "Windows Server Insider Preview [ARM64] [Русский]": "https://disk.yandex.ru/d/48W9gTkxLM0X5Q"
                             }
                         }
                     }
@@ -1212,18 +1233,18 @@
                         "21H2": {
                             "Home, HSL": {
                                 "64-bit": {
-                                    "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/hmm8sQzlZXkVXQ"
+                                    "Windows 11 21H2 Home, HSL [64-bit] [Русский]": "https://disk.yandex.ru/d/hmm8sQzlZXkVXQ"
                                 },
                                 "ARM64": {
-                                    "Windows 11 21H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/vujf4JvbsLoXuA"
+                                    "Windows 11 21H2 Home, HSL [ARM64] [Русский]": "https://disk.yandex.ru/d/vujf4JvbsLoXuA"
                                 }
                             },
                             "Pro, Education, Enterprise": {
                                 "64-bit": {
-                                    "Windows 11 21H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/I3lmF2z8lM2a8w"
+                                    "Windows 11 21H2 Pro, Education, Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/I3lmF2z8lM2a8w"
                                 },
                                 "ARM64": {
-                                    "Windows 11 21H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/mHUjno71lhZZBQ"
+                                    "Windows 11 21H2 Pro, Education, Enterprise [ARM64] [Русский]": "https://disk.yandex.ru/d/mHUjno71lhZZBQ"
                                 }
                             }
                         },
@@ -1248,7 +1269,7 @@
                                 "Windows 11 26H2 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/Ju_cZbDzvCOToQ"
                             },
                             "ARM64": {
-                                "Windows 11 26H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/gjcNnNCSMz7Uew"
+                                "Windows 11 26H2 [ARM64] [Русский & English]": "https://disk.yandex.ru/d/gjcNnNCSMz7Uew"
                             }
                         }
                     },
@@ -1334,14 +1355,8 @@
                         "Server 2022": {
                             "Windows Server 2022 (21H2) [64-bit] [Русский & English]": "https://disk.yandex.ru/d/P-MotKzcj26E8A"
                         },
-                        "23H2": {
-                            "Windows Server 23H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/p18ym0k387jbEg"
-                        },
                         "Server 2025": {
                             "Windows Server 2025 (24H2) [64-bit] [Русский & English]": "https://disk.yandex.ru/d/-stFb9gCrA_2QQ"
-                        },
-                        "Azure Stack HCI 22H2": {
-                            "Windows Server Azure Stack HCI 22H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/Fgtr8MIIGYPNNg"
                         }
                     }
                 },
@@ -1484,8 +1499,8 @@
         const sourceDescs = {
         "Оригинальные образы Windows": "Самые последние официальные, оригинальные сборки, созданные Microsoft. Сборки MSDN обновляются каждый 3-й вторник месяца, VLSC – каждый 4-й понедельник месяца.",
         "Windows by UUP dump": "Скрипт, позволяющий скачивать оригинальные файлы с серверов обновления Windows и преобразовывать их в готовый (.iso) образ. Здесь представлены уже готовые образы. Обновления выходят каждый 2-й вторник месяца (Вторник патчей), также иногда выпускаются внеплановые накопительные обновления после Вторника патчей, которые не интегрируются в оригинальные образы от Microsoft, хоть и выходят позже. Список редакций в образе значительно больше. Это точно такие же оригинальные образы, просто собранные по-другому.",
-        "Windows by rgadguard": "Сборки на основе оригинальных образов MSDN с последующей интеграцией последних обновлений. В них нет никаких косметических изменений и ничего не вырезано. Системы не были в режиме аудита. Присутствует самое большое количество редакций в одном .iso образе. В Windows 11 уже отключены проверки: TPM, Security boot, CPU, Storage и RAM-память. В Windows 10 & 11 также отключён автоматический BitLocker.",
-        "Windows by NTDEV": "Облегчённые сборки, не имеющие никакого отношения к оригинальным. Добавлены исключительно ради тестирования и веселья (ну, кому как). Ни в коем случае не устанавливать в качестве основной системы!",
+        "Windows by rgadguard": "Сборки на основе оригинальных образов MSDN с последующей интеграцией последних обновлений. В них нет никаких косметических изменений и ничего не вырезано. Системы не были в режиме аудита. Присутствует самое большое количество редакций в одном .iso образе. В Windows 11 уже отключены проверки: TPM, Secure Boot, CPU, Storage и ОЗУ. В Windows 10 & 11 также отключён автоматический BitLocker.",
+        "Windows by NTDEV": "Облегчённые сборки, не имеющие никакого отношения к оригинальным. Также добавлены скрипты от этого же разработчика для самостоятельного создания своей урезанной сборки. Поддерживается любой язык образа, версия (Build), а также любая архитектура. Добавлены исключительно ради тестирования и веселья (ну, кому как). Ни в коем случае не устанавливать в качестве основной системы!",
         "Запись образа Windows на USB-накопитель": "Различные инструменты для записи ISO-образов Windows на USB-накопитель. Вы можете выбрать любой из имеющихся инструментов для дальнейшей работы. Представлено несколько вариантов, однако это не обязывает вас скачивать их все – это просто список на выбор. Rufus – самая простая программа в использовании, рекомендуется для разовой записи одного образа. Flashr – нужна, если вы не хотите заморачиваться с выбором между MBR, GPT и не понимаете, что это. Ventoy – позволяет хранить на USB-накопителе сразу несколько различных образов, подойдёт для мультизагрузочных носителей. FlashBoot Pro – подойдёт в случае, если у вас возникают проблемы с отсутствующими драйверами при установке Windows 7.",
         "Чистая установка Windows": "1) Зачем это нужно? \"autounattend.xml\" или \"Файл ответов\" позволяет устанавливать Windows в полуавтоматическом режиме, практически без вмешательства со стороны пользователя. Здесь представлены уже настроенные файлы для каждой из архитектур. Подробнее ознакомиться с настройками можно, перейдя по ссылке: <a href='https://schneegans.de/windows/unattend-generator' target='_blank' rel='noopener noreferrer'>schneegans.de</a><br>1. Скачайте с ЯД готовый файл ответов для нужной архитектуры;<br>2. Перейдите по ссылке выше на сайт для генерации файлов ответов;<br>3. Найдите блок \"Import a file generated by this service\";<br>4. Нажмите на \"Выберите файл\";<br>5. Выберите скачанный файл;<br>6. Нажмите в том же блоке \"Import file\"<br>После этого вы увидите все применённые мной настройки, а также включённые скрипты, находящиеся внизу страницы. Чтобы понять, что означают включённые скрипты, перейдите по этой ссылке: <a href='https://schneegans.de/windows/unattend-generator/samples' target='_blank' rel='noopener noreferrer'>samples</a><br><br>2) Что с этим делать? Скачайте оригинальный образ Windows от Microsoft и выполните следующие действия:<br>1. Запишите образ Windows на USB-накопитель.<br>2. Скопируйте файл \"autounattend.xml\" в корневую папку USB-накопителя, содержащего файлы установки Windows, и подключите его к компьютеру (файл \"autounattend.xml\" будет находиться в той же папке, что и файл setup.exe).<br>3. Загрузитесь с USB-накопителя, как обычно, чтобы начать установку.",
         "Ratiborus": "Утилиты для автоматической загрузки, установки и активации Office. Позволяют гибко настроить компоненты (Word, Excel и т.д.) и редакцию перед установкой. У вас будет выбор между Volume и Retail версиями. В чём разница?<br><b>Volume</b> – для корпораций. Только обновления безопасности, без новых функций.<br><b>Retail</b> – для частных лиц и малого бизнеса. Включает в себя и обновления безопасности, и новые функции.",
@@ -1493,7 +1508,7 @@
         "Office for macOS": "Обновления выходят каждый вторник. Рекомендуется ставить Office на чистую систему, во избежание возможных проблем. <br>Инструкция по правильной установке: <br>1. Выберите \"Microsoft_365_and_Office_16..._Installer.pkg\", если хотите установить Office со всеми приложениями сразу или выберите и установите интересующие компоненты отдельно. Важно! По окончании процесса установки не открывайте приложения Office до момента активации! Если ранее когда-либо открывали приложения Office на macOS, скачайте и запустите инструмент \"Microsoft_Office_Reset_2.0.0.pkg\" из папки \"Активация\" (чтобы в неё попасть выберите на сайте соответствующий пункт и нажмите \"Скачать / Перейти\") и очистите лицензии. <br>2. Теперь скачайте и запустите \"Microsoft_Office_LTSC_2024_VL_Serializer.pkg\" из папки \"Активация\". Ваш офис должен быть активирован. <br><b>Если</b> активация не работает, то: <br>1) Удалите все приложения Office. <br>2) Очистите всё с помощью \"Microsoft_Office_Reset_2.0.0.pkg\". <br>3) Переустановите Office и проделайте описанные выше шаги по активации. <br><b>Примечание</b>: <br>Данный метод активации идентичен официальному процессу от Microsoft для платных подписчиков. Не используются сторонние взломщики. Хотя активация работает для большинства пользователей, некоторые ошибки могут возникать из-за проблем с macOS, а не из-за самих шагов активации."
         };
         const bitnessDesc = "Разрядность или Архитектура операционной системы. Устанавливать ARM64 – только при наличии процессора на архитектуре ARM, например, от Apple или Qualcomm. 32-bit – если ОЗУ < 4 ГБ.";
-        const editionDesc = "Если нужна редакция «Домашняя (Home / HSL)», то выбираем «Consumer Edition», если – «Корпоративная (Enterprise)» – «Business Edition». Для редакции «Профессиональная (Pro)» разницы как таковой нет, но если у вас была ранее активирована Windows 10/11 Pro «Consumer Edition», то при переходе на «Business Edition» активировать Windows нужно будет заново. В любом случае, проблем с активацией не будет ни у одной из сборок. Устанавливать можно любую.";
+        const editionDesc = "Если нужна редакция «Домашняя (Home / HSL)», то выбираем «Consumer Editions», если – «Корпоративная (Enterprise)» – «Business Editions». Для редакции «Профессиональная (Pro)» разницы как таковой нет, но если у вас была ранее активирована Windows 10/11 Pro «Consumer Editions», то при переходе на «Business Editions» активировать Windows нужно будет заново. В любом случае, проблем с активацией не будет ни у одной из сборок. Устанавливать можно любую.";
         const usbDesc = "Различные инструменты для записи ISO-образов Windows на USB-накопитель. Вы можете выбрать любой из имеющихся инструментов для дальнейшей работы. Представлено несколько вариантов, однако это не обязывает вас скачивать их все – это просто список на выбор. Rufus – самая простая программа в использовании, рекомендуется для разовой записи одного образа. Flashr – нужна, если вы не хотите заморачиваться с выбором между MBR, GPT и не понимаете, что это. Ventoy – позволяет хранить на USB-накопителе сразу несколько различных образов, подойдёт для мультизагрузочных носителей. FlashBoot Pro – подойдёт в случае, если у вас возникают проблемы с отсутствующими драйверами при установке Windows 7.";
 
         const flatData = [];
@@ -1510,7 +1525,6 @@
         };
         generateIndex(data, []);
 
-        // --- Динамический поиск ссылок в объекте data (не зависит от дат в названиях) ---
         function getSubNode(obj, matchStr) {
             if (!obj || typeof obj !== 'object') return null;
             const foundKey = Object.keys(obj).find(k => k === matchStr || k.startsWith(matchStr) || k.includes(matchStr));
@@ -1543,7 +1557,6 @@
             return vers[vers.length - 1] || '26H2';
         }
 
-        // --- Дерево вопросов Помощника (Упрощённый режим) ---
         function getWizardTree() {
             const latestRg11 = getLatestWin11Ver('Windows by rgadguard');
             const latestMsdn11 = getLatestWin11Ver('Оригинальные образы Windows');
@@ -2116,7 +2129,6 @@
         let wizardPathIds = [];
         let isRestoringHash = false;
 
-        // Режим интерфейса: 'wizard' (Помощник) или 'classic' (Продвинутый со списками)
         let uiMode = 'wizard';
         let hasStoredUiMode = false;
         try {
@@ -2368,7 +2380,6 @@
             return card;
         }
 
-        // --- Рендер Упрощённого режима (Помощник с вопросами) ---
         function renderWizard() {
             main.innerHTML = '';
             const tree = getWizardTree();
@@ -2383,7 +2394,6 @@
                 node = next;
             }
 
-            // Обновляем верхнюю панель навигации
             currentActivePath = titlesTrail;
             if (titlesTrail.length > 0 && !searchInput.value.trim()) {
                 selectionToolbar.style.display = 'flex';
@@ -2402,7 +2412,6 @@
                 }
             } catch (e) {}
 
-            // Если у текущего узла есть справка в sourceDescs — покажем её
             if (node.descKey && sourceDescs[node.descKey]) {
                 const descDiv = document.createElement('div');
                 descDiv.className = 'desc';
@@ -2410,8 +2419,7 @@
                 descDiv.style.display = 'block';
                 main.appendChild(descDiv);
             }
-
-            // Если дошли до готовых результатов
+            
             if (node.results) {
                 const qBox = document.createElement('div');
                 qBox.className = 'wizard-question-box';
@@ -2475,7 +2483,6 @@
                 return;
             }
 
-            // Иначе отображаем вопрос и карточки вариантов ответа
             const qBox = document.createElement('div');
             qBox.className = 'wizard-question-box';
             const qTitle = document.createElement('h2');
@@ -2754,7 +2761,6 @@
             return null;
         }
 
-        // --- Продвинутый режим (классическое дерево выпадающих списков) ---
         function buildNext(container, currentObj, path, isRoot = false) {
             if (!currentObj) return;
 
