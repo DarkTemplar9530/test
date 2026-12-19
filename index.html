@@ -553,7 +553,109 @@
         .favorite-btn:hover { transform: scale(1.2); color: var(--fav-hover); }
         .favorite-btn.active { color: var(--fav-active); }
 
-        select:focus-visible, #search-input:focus-visible, .ui-mode-btn:focus-visible, .wizard-card:focus-visible, .ui-option-card:focus-visible {
+	.wizard-details {
+            margin-top: 10px;
+            border: 1px solid var(--item-border);
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+        .wizard-details.top-block {
+            margin: 0 0 14px 0;
+            background-color: var(--item-bg);
+        }
+        .wizard-details summary {
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--link-color);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .wizard-details summary::-webkit-details-marker { display: none; }
+        .wizard-details summary::before {
+            content: '▸';
+            display: inline-block;
+            font-size: 12px;
+            transition: transform 0.2s ease;
+        }
+        .wizard-details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .wizard-details summary:hover {
+            background-color: var(--card-hover-bg);
+        }
+        .wizard-details-body {
+            padding: 10px 14px 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-color);
+            border-top: 1px solid var(--usb-desc-border);
+        }
+        .wizard-details-body p { margin: 0 0 8px 0; }
+        .wizard-details-body p:last-child { margin-bottom: 0; }
+        .wizard-details-body ul, .wizard-details-body ol {
+            margin: 6px 0 8px 0;
+            padding-left: 20px;
+        }
+        .wizard-details-body li { margin-bottom: 4px; }
+        .wizard-details-body code {
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 12.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: var(--desc-bg);
+            color: var(--text-color);
+            word-break: break-all;
+        }
+        .wizard-details-body a {
+            color: var(--link-color);
+            text-decoration: underline;
+        }
+        .wizard-details-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 10px 0;
+            font-size: 13px;
+        }
+        .wizard-details-body th, .wizard-details-body td {
+            border: 1px solid var(--item-border);
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .wizard-details-body th {
+            background-color: var(--desc-bg);
+            font-weight: 600;
+        }
+        .wizard-warn-box {
+            margin-top: 8px;
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.45;
+            border-left: 3px solid #d83b01;
+            background-color: rgba(216, 59, 1, 0.08);
+            color: var(--text-color);
+        }
+        body.dark-mode .wizard-warn-box {
+            background-color: rgba(255, 140, 90, 0.12);
+            border-left-color: #ff8c5a;
+        }
+        .wizard-badge.warn, .wizard-result-badge.warn {
+            background-color: rgba(216, 59, 1, 0.12);
+            color: #b53000;
+        }
+        body.dark-mode .wizard-badge.warn, body.dark-mode .wizard-result-badge.warn {
+            background-color: rgba(255, 140, 90, 0.18);
+            color: #ffb08a;
+        }
+        select:focus-visible, #search-input:focus-visible, .ui-mode-btn:focus-visible, .wizard-card:focus-visible, .ui-option-card:focus-visible, .wizard-details summary:focus-visible {
             outline: 3px solid var(--link-color);
             outline-offset: 2px;
         }
@@ -1595,6 +1697,143 @@
             return vers[vers.length - 1] || '26H2';
         }
 
+	const NOTE_UUP = "Оригинальный образ, собранный из официальных файлов с серверов обновления Windows. Включает самые свежие и внеплановые патчи, которых может ещё не быть в образе MSDN, а также расширенный список редакций.";
+        const NOTE_MSDN = "Официальный оригинальный образ напрямую от Microsoft без каких-либо изменений и модификаций.";
+        const NOTE_RG = "Сборка на основе оригинального образа MSDN с интегрированными последними обновлениями. Без косметических изменений и вырезаний, система не была в режиме аудита.";
+        const NOTE_UP7 = "Оригинальный образ Windows 7 SP1 MSDN с интегрированным пакетом обновлений UpdatePack7R2 (включает все редакции и актуальные обновления).";
+        const WARN_NO_UNATTEND = "⚠️ Не совместим с файлом автоустановки (autounattend.xml).";
+
+        const DETAIL_UUP = sourceDescs["Windows by UUP dump"];
+        const DETAIL_MSDN = sourceDescs["Оригинальные образы Windows"];
+        const DETAIL_RG = sourceDescs["Windows by rgadguard"];
+
+        const VERIFY_ISO_DETAIL = {
+            title: "Как проверить подлинность ISO-образа (SHA-256)",
+            html: `<p>Вы можете убедиться, что образ подлинный и скачался без повреждений, сверив его контрольную сумму <b>SHA-256</b>.</p>
+            <p><b>Способ 1 — через встроенный PowerShell (без установки программ):</b></p>
+            <ol>
+                <li>Откройте <b>PowerShell</b> через поиск Windows.</li>
+                <li>Введите <code>Get-FileHash</code>, поставьте <b>пробел</b>, перетащите скачанный <code>.iso</code> файл прямо в окно PowerShell и нажмите <b>Enter</b>.</li>
+                <li>Через несколько секунд в поле <b>Hash</b> появится строка SHA-256.</li>
+            </ol>
+            <p><b>Способ 2 — через 7-Zip:</b> нажмите правой кнопкой по <code>.iso</code> → <b>7-Zip</b> → <b>CRC SHA</b> → <b>SHA-256</b>.</p>
+            <p><b>Где сверить полученную хэш-сумму:</b></p>
+            <ul>
+                <li><a href="https://msdn.rg-adguard.net" target="_blank" rel="noopener noreferrer">msdn.rg-adguard.net</a></li>
+                <li><a href="https://files.rg-adguard.net/search" target="_blank" rel="noopener noreferrer">files.rg-adguard.net/search</a></li>
+                <li><a href="https://sha1.rg-adguard.net" target="_blank" rel="noopener noreferrer">sha1.rg-adguard.net</a></li>
+                <li><a href="https://awuctl.github.io/mvs" target="_blank" rel="noopener noreferrer">awuctl.github.io/mvs</a></li>
+            </ul>`
+        };
+
+        const LTSC11_MYTHS_DETAIL = {
+            title: "Стоит ли ставить LTSC? (плюсы, минусы и разбор популярных мифов)",
+            html: `<p><b>Коротко:</b> если вы сомневаетесь — <b>не выбирайте LTSC</b>, лучше установите обычную Windows 11 (Home / Pro) с файлом автоустановки <code>autounattend.xml</code>.</p>
+            <p><b>Плюсы LTSC:</b></p>
+            <ul>
+                <li>Нет ежегодных крупных обновлений функций (система остаётся стабильной на базе 24H2).</li>
+                <li>Нет предустановленных приложений из Microsoft Store.</li>
+                <li>Длительная поддержка безопасности: 5 лет для LTSC (до 2029) и 10 лет для IoT LTSC (до 2034).</li>
+            </ul>
+            <p><b>Минусы LTSC:</b></p>
+            <ul>
+                <li>Вы не получите новых функций из обычного канала Windows 11 (26H2 и выше).</li>
+                <li>Игры, программы и драйверы для нового железа ориентированы на обычную Windows и со временем могут прекратить поддержку старой базы LTSC.</li>
+                <li>Нет Microsoft Store и Xbox App из коробки (часть игр их требует — при необходимости Store можно вернуть командой <code>wsreset -i</code> в PowerShell от администратора).</li>
+            </ul>
+            <p><b>Популярные мифы:</b></p>
+            <ul>
+                <li><i>«LTSC заметно быстрее обычной Windows»</i> — <b>нет</b>. Быстродействие в играх и программах одинаковое; чуть меньший расход ОЗУ связан лишь с отсутствием фоновых UWP-приложений, чего легко добиться и в обычной Windows 11.</li>
+                <li><i>«В LTSC вырезана телеметрия»</i> — <b>нет</b>. Настройки телеметрии точно такие же, как в обычной Windows Enterprise.</li>
+            </ul>`
+        };
+
+        const LTSC11_IOT_DETAIL = {
+            title: "Чем отличается IoT LTSC 2024 и как получить её на русском языке?",
+            html: `<p>По файлам системы <b>Enterprise LTSC 2024</b> и <b>IoT Enterprise LTSC 2024</b> идентичны — отличаются лицензия, срок поддержки и требования к железу:</p>
+            <table>
+                <thead><tr><th>Параметр</th><th>Enterprise LTSC 2024</th><th>IoT Enterprise LTSC 2024</th></tr></thead>
+                <tbody>
+                    <tr><td>TPM / Secure Boot / UEFI / 4 ГБ ОЗУ</td><td>Требуются</td><td><b>Не требуются</b> (нужен CPU с SSE4.2 и POPCNT)</td></tr>
+                    <tr><td>Срок поддержки</td><td>5 лет (до 2029)</td><td><b>10 лет (до 2034)</b></td></tr>
+                    <tr><td>Автошифрование (BitLocker)</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                    <tr><td>Зарезервированное хранилище</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                </tbody>
+            </table>
+            <p><b>Как получить IoT LTSC 2024 на русском языке?</b><br>Официальный образ IoT LTSC выходит только на английском, но русский язык легко сохранить:</p>
+            <ol>
+                <li>Установите обычный <b>русский образ Windows 11 Enterprise LTSC 2024</b> (первая карточка выше).</li>
+                <li>После установки откройте <b>Параметры → Система → Активация → Изменить ключ продукта</b> и введите стандартный ключ смены редакции IoT LTSC 2024:<br><code>KBN8V-HFGQ4-MGXVD-347P6-PDQGT</code><br><i>(Это универсальный ключ Microsoft только для переключения редакции — он не активирует Windows.)</i></li>
+                <li>После перезагрузки система станет <b>IoT Enterprise LTSC 2024</b>, а русский язык полностью сохранится.</li>
+            </ol>
+            <p><b>Как вернуть Microsoft Store:</b> откройте PowerShell от имени администратора и выполните <code>wsreset -i</code> (при наличии интернета Store установится за пару минут).</p>`
+        };
+
+const WIN10_EOL_DETAIL = {
+            title: "Поддержка Windows 10 закончилась — как получать обновления? (ESU и LTSC)",
+            html: `<p>Базовая поддержка обычных редакций Windows 10 (Home / Pro) завершилась <b>14 октября 2025 года</b>, но получать обновления безопасности по-прежнему можно:</p>
+            <ul>
+                <li>Нажать на клавиатуре клавишу с изображением «Windows».</li>
+                <li>Ввести PowerShell.</li>
+                <li>Запустить программу от имени Администратора.</li>
+                <li>Скопировать и вставить приведённый ниже код, затем нажать клавишу Enter:</li>
+                <li><b>irm https://get.activated.win | iex</b></li>
+                <li>Выбрать пункт <b>«[3] TSforge – Windows / Office / ESU»</b>.</li>
+                <li>Выбрать – <b>«[2] Activate – ESU»</b>.</li>
+                <li>Дождаться надписи <b>«Press any key to go back»</b> или <b>«Нажмите любую клавишу, чтобы вернуться назад»</b>.</li>
+                <li>Закрыть все окна программы и перезагрузить (не включить и выключить, а именно перезагрузить) компьютер / ноутбук.</li>
+Всё, активация расширенных обновлений безопасности успешна, теперь Windows 10 будет получать обновления безопасности до 2028-го года!
+            </ul>`
+        };
+
+        const LTSC10_MYTHS_DETAIL = {
+            title: "Стоит ли ставить Windows 10 LTSC? (плюсы, минусы и популярные мифы)",
+            html: `<p><b>Коротко:</b> если вы сомневаетесь — выбирайте обычную <b>Windows 10 22H2</b> (Home / Pro) с файлом автоустановки <code>autounattend.xml</code>. LTSC 2021 стоит выбирать осознанно, прежде всего ради долгой поддержки безопасности (до 2032 года для IoT).</p>
+            <p><b>Плюсы LTSC 2021:</b></p>
+            <ul>
+                <li>Нет предустановленных приложений из Microsoft Store.</li>
+                <li>Долгая поддержка безопасности: 5 лет для обычной LTSC (до 12 января 2027) и 10 лет для IoT LTSC (до 13 января 2032).</li>
+            </ul>
+            <p><b>Минусы LTSC 2021:</b></p>
+            <ul>
+                <li>База системы — версия 21H2; со временем новые игры, браузеры и программы могут потребовать более свежую ОС.</li>
+                <li>Нет Microsoft Store и Xbox App из коробки (часть игр их требует — при необходимости Store можно установить командой <code>wsreset -i</code> в PowerShell от администратора; ошибку про <code>cliprenew.exe</code> можно безопасно игнорировать).</li>
+            </ul>
+            <p><b>Популярные мифы:</b></p>
+            <ul>
+                <li><i>«LTSC заметно быстрее обычной Windows 10»</i> — <b>нет</b>. Быстродействие в играх и программах одинаковое; чуть меньший расход ОЗУ связан лишь с отсутствием фоновых UWP-приложений.</li>
+                <li><i>«В LTSC нет телеметрии»</i> — <b>нет</b>. Настройки телеметрии точно такие же, как в обычной Windows Enterprise.</li>
+                <li><i>«IoT LTSC 2021 — единственный способ получать обновления после октября 2025»</i> — <b>нет</b>, для обычной Windows 10 существует программа ESU.</li>
+            </ul>`
+        };
+
+        const LTSC10_IOT_DETAIL = {
+            title: "Чем отличается IoT LTSC 2021 и как получить её на русском языке?",
+            html: `<p>По файлам системы <b>Enterprise LTSC 2021</b> и <b>IoT Enterprise LTSC 2021</b> идентичны — отличаются лицензия, срок поддержки и пара системных опций:</p>
+            <table>
+                <thead><tr><th>Параметр</th><th>Enterprise LTSC 2021</th><th>IoT Enterprise LTSC 2021</th></tr></thead>
+                <tbody>
+                    <tr><td>Срок поддержки</td><td>5 лет (до 12.01.2027)</td><td><b>10 лет (до 13.01.2032)</b></td></tr>
+                    <tr><td>Зарезервированное хранилище</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                </tbody>
+            </table>
+            <p><b>Как получить IoT LTSC 2021 на русском языке?</b><br>Официальный образ IoT LTSC выходит только на английском, но русский язык легко сохранить:</p>
+            <ol>
+                <li>Установите обычный <b>русский образ Windows 10 Enterprise LTSC 2021</b> (первая карточка выше).</li>
+                <li>После установки откройте <b>Параметры → Обновление и безопасность → Активация → Изменить ключ продукта</b> и введите стандартный ключ смены редакции IoT LTSC 2021:<br><code>QPM6N-7J2WJ-P88HH-P3YRH-YY74H</code><br><i>(Это универсальный ключ Microsoft только для переключения редакции — он не активирует Windows.)</i></li>
+                <li>После перезагрузки редакция сменится на <b>IoT Enterprise LTSC 2021</b>, а русский язык полностью сохранится.</li>
+            </ol>
+            <p><b>Как вернуть Microsoft Store:</b> откройте PowerShell от имени администратора и выполните <code>wsreset -i</code> (возможную ошибку <code>cliprenew.exe</code> можно смело игнорировать).</p>`
+        };
+	const WIN81_EMB_DETAIL = {
+            title: "Что такое Windows 8.1 Embedded Industry и чем отличаются Pro и IndustryE?",
+            html: `<p><b>Windows 8.1 Embedded Industry</b> — предшественник современных редакций <b>Windows 10/11 IoT LTSC</b>. Создавалась для терминалов и рабочего оборудования, но отлично подходит для старых и слабых ПК:</p>
+            <ul>
+                <li>Почти нет предустановленных Metro-приложений и лишних фоновых служб.</li>
+                <li><b>Embedded Industry Pro</b> — основана на редакции Windows 8.1 Pro (достаточно для большинства домашних и рабочих задач).</li>
+                <li><b>Embedded IndustryE (Enterprise)</b> — основана на корпоративной Windows 8.1 Enterprise (добавлены корпоративные функции вроде AppLocker и Windows To Go).</li>
+            </ul>`
+        };
         function getWizardTree() {
             const latestRg11 = getLatestWin11Ver('Windows by rgadguard');
             const latestMsdn11 = getLatestWin11Ver('Оригинальные образы Windows');
@@ -1617,55 +1856,84 @@
                             {
                                 id: "win11",
                                 icon: "🚀",
-                                badge: `Рекомендуется (${latestRg11})`,
+                                badge: `Рекомендуется (${latestUup11})`,
                                 title: "Современный ПК или ноутбук (Windows 11)",
-                                desc: "Компьютеры с 4+ ГБ оперативной памяти. Самая актуальная и свежая система",
+                                desc: "Компьютеры с 8+ ГБ оперативной памяти. Самая актуальная и свежая система",
                                 question: "Какой вариант Windows 11 вам подойдёт?",
-                                subtitle: "Если не уверены — выбирайте первый (универсальный) вариант",
+                                subtitle: "Если не уверены — выбирайте первый (основной) вариант",
                                 options: [
                                     {
                                         id: "std",
                                         icon: "✅",
-                                        badge: "Лучший выбор",
-                                        title: "Обычный компьютер (Универсальная без проверок)",
-                                        desc: "Подойдёт почти всем: проверки TPM 2.0 и процессора уже отключены, внутри есть и Домашняя, и Pro версии",
+                                        badge: "Рекомендуется",
+                                        title: "Обычный компьютер или ноутбук (64-bit)",
+                                        desc: "Подойдёт большинству современных ПК (Intel / AMD). Внутри есть и Домашняя (Home), и Профессиональная (Pro) версии",
+                                        cleanInstallArch: "64-bit",
                                         usbHint: "Windows 11",
                                         results: [
                                             {
-                                                badge: "🏆 Рекомендуется большинству (отключены проверки TPM 2.0 и CPU)",
-                                                note: "Оригинальный образ со всеми актуальными обновлениями. Установится на любой ПК без ошибки «Этот компьютер не соответствует требованиям».",
-                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 11', latestRg11, '64-bit')
+                                                badge: "🏆 Рекомендуется: Windows 11 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 11', latestUup11, '64-bit')
                                             },
                                             {
-                                                badge: "💿 Строго оригинальный образ от Microsoft (MSDN)",
+                                                badge: "💿 Оригинальный образ от Microsoft (MSDN / VLSC)",
                                                 alt: true,
-                                                note: "Официальный образ без каких-либо изменений (потребует поддержки TPM 2.0 и Secure Boot при обычной установке).",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
                                                 item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 11', latestMsdn11, 'Consumer Edition', '64-bit')
                                             },
                                             {
-                                                badge: "🔄 Сборка UUP dump (со свежими промежуточными патчами)",
+                                                badge: "🛠️ Доп. вариант: сборка от rgadguard",
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 11', latestUup11, '64-bit')
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 11', latestRg11, '64-bit')
                                             }
                                         ]
                                     },
                                     {
                                         id: "ltsc",
-                                        icon: "🪶",
-                                        badge: "Без лишнего ПО",
-                                        title: "Максимально чистая и лёгкая (Windows 11 LTSC)",
-                                        desc: "Корпоративная версия без встроенной рекламы, магазина и лишних фоновых программ",
+                                        icon: "🏢",
+                                        badge: "Для особых задач",
+                                        badgeType: "neutral",
+                                        title: "Консервативная без новых функций (Windows 11 LTSC)",
+                                        desc: "Корпоративная версия без Microsoft Store и ежегодных крупных обновлений. Если сомневаетесь — выберите обычную Windows 11",
+                                        introNote: "<b>Общее для всех образов LTSC:</b> минимум предустановленных приложений (нет Store и UWP-программ) и отсутствие ежегодных обновлений функций. <b>⚠️ Файл автоустановки <code>autounattend.xml</code> не совместим с Enterprise / LTSC</b> — если нужна обычная Windows 11 без мусора, выберите первый вариант (Обычный компьютер) и используйте <code>autounattend.xml</code>.",
+                                        topDetails: [LTSC11_MYTHS_DETAIL],
+                                        bottomDetails: [LTSC11_IOT_DETAIL],
                                         usbHint: "Windows 11",
                                         results: [
                                             {
-                                                badge: "🏆 Windows 11 LTSC 2024 (со свежими обновлениями и без проверок TPM)",
-                                                note: "Минимум фоновых служб, высокая скорость работы и отсутствие навязчивых приложений.",
+                                                badge: "🏆 Рекомендуется: Официальный Windows 11 Enterprise LTSC 2024 (MSDN / VLSC)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 11', 'LTSC 2024')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка Windows 11 LTSC 2024 от rgadguard",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
                                                 item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 11 LTSC 2024', '64-bit')
                                             },
                                             {
-                                                badge: "💿 Официальный образ Windows 11 LTSC 2024 (MSDN)",
+                                                badge: "🌐 Официальный Windows 11 IoT Enterprise LTSC 2024 (MSDN / VLSC, English)",
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 11', 'LTSC 2024')
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 11', 'IoT LTSC 2024', '64-bit')
                                             }
                                         ]
                                     },
@@ -1673,17 +1941,33 @@
                                         id: "arm",
                                         icon: "🍏",
                                         badge: "Apple M1–M4 / ARM",
-                                        title: "Для Mac на чипах Apple или ARM-ноутбуков",
-                                        desc: "Специальная версия ARM64 для виртуальных машин (Parallels, VMware) и процессоров Snapdragon",
+                                        title: "Для Mac на чипах Apple или ARM-ноутбуков (ARM64)",
+                                        desc: "Специальная версия ARM64 для виртуальных машин (Parallels, VMware) и ноутбуков на Snapdragon",
+                                        cleanInstallArch: "ARM64",
                                         usbHint: "Windows 11",
                                         results: [
                                             {
-                                                badge: "🏆 Официальный образ Windows 11 ARM64 (MSDN)",
+                                                badge: "🏆 Рекомендуется: Windows 11 ARM64 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 11', latestUup11, 'ARM64')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ Windows 11 ARM64 (MSDN / VLSC)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
                                                 item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 11', latestMsdn11, 'Consumer Edition', 'ARM64')
                                             },
                                             {
-                                                badge: "💿 Сборка ARM64 от rgadguard (без проверок TPM)",
+                                                badge: "🛠️ Доп. вариант: сборка ARM64 от rgadguard",
                                                 alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
                                                 item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 11', latestRg11, 'ARM64')
                                             }
                                         ]
@@ -1691,55 +1975,87 @@
                                 ]
                             },
                             {
-                                id: "win10",
+				id: "win10",
                                 icon: "💻",
                                 badge: "Проверенная 22H2",
                                 title: "Средний или более старый ПК (Windows 10)",
-                                desc: "Привычная и стабильная система. Отлично работает на компьютерах 2012–2021 годов",
+                                desc: "Компьютеры с 4+ ГБ ОЗУ или без поддержки Windows 11. Привычная и стабильная система",
                                 question: "Какой вариант Windows 10 вам нужен?",
-                                subtitle: "Выберите в зависимости от мощности вашего компьютера",
+                                subtitle: "Выберите в зависимости от объёма оперативной памяти и ваших задач",
                                 options: [
                                     {
                                         id: "std10",
-                                        icon: "⭐",
+                                        icon: "✅",
                                         badge: "Рекомендуется",
-                                        title: "Стандартная для дома, игр и работы (4+ ГБ ОЗУ)",
-                                        desc: "Полноценная 64-битная Windows 10 (включает Домашнюю и Профессиональную редакции)",
+                                        title: "Обычный компьютер (64-bit, 4+ ГБ ОЗУ)",
+                                        desc: "Полноценная 64-битная Windows 10 22H2 (включает Домашнюю и Профессиональную редакции)",
+                                        topDetails: [WIN10_EOL_DETAIL],
+                                        cleanInstallArch: "64-bit",
                                         usbHint: "Windows 10",
                                         results: [
                                             {
-                                                badge: "🏆 Windows 10 22H2 со всеми последними обновлениями (rgadguard)",
-                                                note: "Не придётся долго качать обновления после установки. Включает все редакции.",
+                                                badge: "🏆 Рекомендуется: Windows 10 22H2 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 10 22H2', '64-bit')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка от rgadguard (со свежими обновлениями)",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
                                                 item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 10 22H2', '64-bit')
                                             },
                                             {
-                                                badge: "💿 Официальный образ от Microsoft (MSDN Consumer 64-bit)",
+                                                badge: "💿 Оригинальный образ от Microsoft (MSDN / VLSC — релиз октября 2025)",
                                                 alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
                                                 item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 10 22H2', 'Consumer Edition', '64-bit')
                                             }
                                         ]
                                     },
                                     {
                                         id: "ltsc10",
-                                        icon: "🪶",
-                                        badge: "Для слабых ПК",
-                                        title: "Облегчённая без мусора и тормозов (Windows 10 LTSC)",
-                                        desc: "Не нагружает процессор и память лишними службами, работает максимально быстро",
+                                        icon: "🏢",
+                                        badge: "Для особых задач",
+                                        badgeType: "neutral",
+                                        title: "Консервативная с долгой поддержкой (Windows 10 LTSC 2021)",
+                                        desc: "Корпоративная версия без Microsoft Store с обновлениями до 2027 (или до 2032 для IoT). Если сомневаетесь — выберите обычную Windows 10",
+                                        introNote: "<b>Общее для всех образов LTSC:</b> минимум предустановленных приложений (нет Store и UWP-программ) и длительный срок обновлений безопасности. <b>⚠️ Файл автоустановки <code>autounattend.xml</code> не совместим с Enterprise / LTSC</b> — если нужна обычная Windows 10 без мусора, выберите первый вариант (Обычный компьютер) и используйте <code>autounattend.xml</code>.",
+                                        topDetails: [LTSC10_MYTHS_DETAIL],
+                                        bottomDetails: [LTSC10_IOT_DETAIL],
                                         usbHint: "Windows 10",
                                         results: [
                                             {
-                                                badge: "🏆 Windows 10 LTSC 2021 (64-bit — если памяти 4 ГБ и больше)",
-                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '64-bit')
-                                            },
-                                            {
-                                                badge: "💿 Официальный образ Windows 10 LTSC 2021 (MSDN 64-bit)",
-                                                alt: true,
+                                                badge: "🏆 Рекомендуется: Официальный Windows 10 Enterprise LTSC 2021 (MSDN / VLSC, 64-bit)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
                                                 item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '64-bit')
                                             },
                                             {
-                                                badge: "📟 Windows 10 LTSC 2021 (32-bit — если памяти меньше 4 ГБ)",
+                                                badge: "🛠️ Сборка Windows 10 LTSC 2021 от rgadguard (64-bit)",
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '32-bit')
+                                                note: NOTE_RG,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '64-bit')
+                                            },
+                                            {
+                                                badge: "🌐 Официальный Windows 10 IoT Enterprise LTSC 2021 (MSDN / VLSC, 64-bit, English)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 10', 'IoT LTSC', '2021', '64-bit')
                                             }
                                         ]
                                     },
@@ -1748,17 +2064,34 @@
                                         icon: "📟",
                                         badge: "Меньше 4 ГБ ОЗУ",
                                         title: "Для старых компьютеров с 1–3 ГБ памяти (32-bit)",
-                                        desc: "32-разрядная версия специально для маломощных ПК и старых нетбуков",
+                                        desc: "32-разрядная Windows 10 22H2 специально для маломощных ПК и старых нетбуков",
+                                        topDetails: [WIN10_EOL_DETAIL],
+                                        cleanInstallArch: "32-bit",
                                         usbHint: "Windows 10",
                                         results: [
                                             {
-                                                badge: "🏆 Официальная Windows 10 22H2 (32-bit)",
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 10 22H2', 'Consumer Edition', '32-bit')
+                                                badge: "🏆 Рекомендуется: Windows 10 22H2 от UUP dump (32-bit)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 10 22H2', '32-bit')
                                             },
                                             {
-                                                badge: "🪶 Облегчённая Windows 10 LTSC 2021 (32-bit)",
+                                                badge: "🛠️ Сборка от rgadguard (32-bit, со свежими обновлениями)",
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '32-bit')
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 10 22H2', '32-bit')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ Windows 10 22H2 (MSDN / VLSC, 32-bit — релиз октября 2025)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 10 22H2', 'Consumer Edition', '32-bit')
                                             }
                                         ]
                                     }
@@ -1767,76 +2100,242 @@
                             {
                                 id: "legacy",
                                 icon: "🕰️",
-                                badge: "Win 7 / 8.1 / XP",
-                                title: "Очень старый компьютер (Windows 7, 8.1, XP)",
+                                badge: "Win 8.1 / 7",
+                                title: "Очень старый компьютер (Windows 8.1, Windows 7)",
                                 desc: "Классические системы для старого железа, которое не тянет Windows 10",
                                 question: "Какую систему вы хотите установить?",
-                                subtitle: "Все образы уже включают пакеты важных обновлений",
+                                subtitle: "Выберите подходящую классическую систему для вашего компьютера",
                                 options: [
+                                    {
+                                        id: "win81",
+                                        icon: "🔵",
+                                        badge: "Рекомендуется",
+                                        title: "Windows 8.1 UP3",
+                                        desc: "Быстрая и стабильная система для старых ПК и ноутбуков, потребляет меньше ресурсов, чем Windows 10",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
+                                            {
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 8.1 UP3 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 8.1 UP3', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 8.1 UP3 Home & Pro (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Enterprise (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Enterprise', '64-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 8.1 UP3 от rgadguard (32-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 8.1 UP3', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 8.1 UP3 Home & Pro (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Enterprise (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Enterprise', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "win81_emb",
+                                        icon: "🪶",
+                                        badge: "Аналог LTSC для 8.1",
+                                        badgeType: "neutral",
+                                        title: "Windows 8.1 Embedded Industry",
+                                        desc: "Максимально чистая официальная Windows 8.1 без предустановленных Metro-приложений — прародитель Windows LTSC",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
+                                            {
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                topDetails: [WIN81_EMB_DETAIL],
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Оригинальная Windows 8.1 UP3 Embedded Industry Pro (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded Industry Pro', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Embedded IndustryE (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded IndustryE', '64-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                topDetails: [WIN81_EMB_DETAIL],
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Оригинальная Windows 8.1 UP3 Embedded Industry Pro (MSDN / VLSC, 32-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded Industry Pro', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Embedded IndustryE (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded IndustryE', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
                                     {
                                         id: "win7",
                                         icon: "🟢",
                                         badge: "Легендарная",
-                                        title: "Windows 7 SP1 (со всеми обновлениями)",
-                                        desc: "Включает встроенные обновления UpdatePack7R2 и все редакции (Домашняя, Pro, Максимальная)",
-                                        usbHint: "Windows 7",
-					results: [
+                                        title: "Windows 7 SP1",
+                                        desc: "Классическая Windows 7 со свежими обновлениями или строго оригинальный образ Ultimate",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
                                             {
-                                                badge: `🏆 Windows 7 SP1 (64-bit — для 4 ГБ ОЗУ и больше, обновления ${latestUp7})`,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '64-bit')
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                usbHint: "Windows 7",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 7 SP1 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 7 SP1', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: `🔄 Windows 7 SP1 + UpdatePack7R2 ${latestUp7} (64-bit, Все редакции)`,
+                                                        alt: true,
+                                                        note: NOTE_UP7,
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 7 SP1 Ultimate (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1', 'Русский', 'Ultimate', '64-bit')
+                                                    }
+                                                ]
                                             },
                                             {
-                                                badge: `📟 Windows 7 SP1 (32-bit — если памяти меньше 4 ГБ, обновления ${latestUp7})`,
-                                                alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '32-bit')
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        id: "win81",
-                                        icon: "🔵",
-                                        badge: "Быстрая",
-                                        title: "Windows 8.1 Update 3",
-                                        desc: "Отлично работает на старых ноутбуках, потребляет меньше ресурсов, чем Windows 10",
-                                        usbHint: "Windows 8",
-                                        results: [
-                                            {
-                                                badge: "🏆 Windows 8.1 UP3 (64-bit, со всеми обновлениями от rgadguard)",
-                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 8.1 UP3', '64-bit')
-                                            },
-                                            {
-                                                badge: "💿 Официальная Windows 8.1 UP3 Home & Pro (64-bit, MSDN)",
-                                                alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '64-bit')
-                                            },
-                                            {
-                                                badge: "📟 Официальная Windows 8.1 UP3 Home & Pro (32-bit, MSDN)",
-                                                alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '32-bit')
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        id: "winxp",
-                                        icon: "🟡",
-                                        badge: "Ретро",
-                                        title: "Windows XP SP3 и Windows Vista SP2",
-                                        desc: "Для ретро-компьютеров 2000-х годов или виртуальных машин",
-                                        usbHint: "Windows XP",
-                                        results: [
-                                            {
-                                                badge: "🏆 Windows XP SP3 (32-bit, со всеми обновлениями от rgadguard)",
-                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows XP SP3')
-                                            },
-                                            {
-                                                badge: "💿 Оригинальная Windows XP SP3 Pro VL (32-bit, MSDN)",
-                                                alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows XP', '32-bit')
-                                            },
-                                            {
-                                                badge: "💿 Оригинальная Windows Vista SP2 (64-bit, MSDN)",
-                                                alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Vista SP2', 'Все Редакции', '64-bit')
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                usbHint: "Windows 7",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 7 SP1 от rgadguard (32-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 7 SP1', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: `🔄 Windows 7 SP1 + UpdatePack7R2 ${latestUp7} (32-bit, Все редакции)`,
+                                                        alt: true,
+                                                        note: NOTE_UP7,
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 7 SP1 Ultimate (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1', 'Русский', 'Ultimate', '32-bit')
+                                                    }
+                                                ]
                                             }
                                         ]
                                     }
@@ -1845,24 +2344,244 @@
                             {
                                 id: "server",
                                 icon: "🖥️",
-                                badge: "Server / tiny11",
-                                title: "Windows Server или конструкторы tiny11",
-                                desc: "Серверные ОС (2019–2025) и скрипты создания урезанных тестовых сборок",
-                                usbHint: "Windows Server",
-                                results: [
+                                badge: "2003–2025",
+                                badgeType: "neutral",
+                                title: "Windows Server",
+                                desc: "Серверные операционные системы Microsoft — от актуальных 2025 / 2022 до классических поколений",
+                                question: "Какое поколение Windows Server вам нужно?",
+                                subtitle: "Выберите актуальную ветку или серверную ОС нужного поколения",
+                                options: [
                                     {
-                                        badge: "🏆 Windows Server 2025 (64-bit, Официальный MSDN)",
-                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2025')
+                                        id: "srv_modern",
+                                        icon: "🚀",
+                                        badge: "Рекомендуется",
+                                        title: "Современные и обновляемые (2025, 2022)",
+                                        desc: "Актуальные серверные ОС с регулярными обновлениями от Microsoft (64-bit)",
+                                        usbHint: "Windows Server",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows Server 2025 (MSDN / VLSC, 64-bit)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2025')
+                                            },
+                                            {
+                                                badge: "💿 Windows Server 2022 (MSDN / VLSC, 64-bit)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2022')
+                                            }
+                                        ]
                                     },
                                     {
-                                        badge: "💿 Windows Server 2022 (64-bit, Официальный MSDN)",
-                                        alt: true,
-                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2022')
+                                        id: "srv_mid",
+                                        icon: "🏢",
+                                        badge: "2012–2019",
+                                        badgeType: "neutral",
+                                        title: "Предыдущие поколения (Server 2019, 2016, 2012 R2, 2012)",
+                                        desc: "Серверные версии на базе Windows 10, 8.1 и 8 (только 64-bit)",
+                                        question: "Какие образы предпочитаете?",
+                                        subtitle: "Сборки от rgadguard уже содержат свежие обновления; официальные — оригиналы MSDN / VLSC",
+                                        options: [
+                                            {
+                                                id: "srv_mid_rg",
+                                                icon: "🛠️",
+                                                badge: "Со свежими обновлениями",
+                                                title: "Сборки от rgadguard",
+                                                desc: "Образы на базе MSDN с интегрированными актуальными обновлениями (2019, 2016, 2012 R2 UP3, 2012)",
+                                                usbHint: "Windows Server",
+                                                results: [
+                                                    {
+                                                        badge: "🛠️ Windows Server 2019 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2019')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2016 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2016')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2012 R2 UP3 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2012', 'R2 UP3')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2012 UP1 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2012', 'UP1')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "srv_mid_msdn",
+                                                icon: "💿",
+                                                badge: "MSDN / VLSC",
+                                                badgeType: "neutral",
+                                                title: "Официальные образы (MSDN / VLSC)",
+                                                desc: "Строго оригинальные образы от Microsoft без изменений (2019, 2016 VL, 2012 R2 UP3 VL, 2012 VL)",
+                                                usbHint: "Windows Server",
+                                                results: [
+                                                    {
+                                                        badge: "💿 Windows Server 2019 (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2019')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2016 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2016 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2012 R2 UP3 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2012', 'R2 UP3 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2012 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2012', 'VL')
+                                                    }
+                                                ]
+                                            }
+                                        ]
                                     },
                                     {
-                                        badge: "🛠️ Скрипт создания своей облегчённой сборки tiny11builder",
-                                        alt: true,
-                                        item: pickFromData('Windows', 'Windows by NTDEV', 'Создание своей сборки', 'tiny11builder')
+                                        id: "srv_old",
+                                        icon: "🕰️",
+                                        badge: "2003–2008 R2",
+                                        badgeType: "neutral",
+                                        title: "Устаревшие (Server 2008 R2, 2008, 2003)",
+                                        desc: "Серверные ОС на базе Windows 7, Vista и XP (64-bit и 32-bit)",
+                                        question: "Какие образы предпочитаете?",
+                                        subtitle: "Сборки от rgadguard содержат обновления для 2008 / 2008 R2; в официальных также есть Server 2003",
+                                        options: [
+                                            {
+                                                id: "srv_old_rg",
+                                                icon: "🛠️",
+                                                badge: "Со свежими обновлениями",
+                                                title: "Сборки от rgadguard",
+                                                desc: "Обновлённые образы Server 2008 R2 SP1 (64-bit) и Server 2008 SP2 (64-bit и 32-bit)",
+                                                introNote: "У rgadguard представлены обновлённые образы <b>Server 2008 R2 SP1</b> (только 64-bit) и <b>Server 2008 SP2</b> (64-bit и 32-bit). Если нужен <b>Server 2003 R2 SP2</b> — вернитесь на шаг назад и выберите «Официальные образы (MSDN / VLSC)».",
+                                                usbHint: "Server 2008",
+                                                results: [
+                                                    {
+                                                        badge: "🛠️ Windows Server 2008 R2 SP1 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'R2 SP1')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2008 SP2 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'SP2', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2008 SP2 от rgadguard (32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'SP2', '32-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "srv_old_msdn",
+                                                icon: "💿",
+                                                badge: "MSDN / VLSC",
+                                                badgeType: "neutral",
+                                                title: "Официальные образы (MSDN / VLSC)",
+                                                desc: "Оригинальные образы Server 2008 R2 SP1, Server 2008 SP2 и Server 2003 R2 SP2 Standard (64-bit и 32-bit)",
+                                                introNote: "<b>Server 2008 R2 SP1</b> существует только в версии 64-bit; <b>Server 2008 SP2</b> и <b>Server 2003 Standard</b> доступны в 64-bit и 32-bit. Для записи <b>Server 2003</b> на флешку используйте утилиту для Windows XP из раздела «Запись Windows на флешку».",
+                                                usbHint: "Server 2008",
+                                                results: [
+                                                    {
+                                                        badge: "💿 Windows Server 2008 R2 SP1 VL (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'R2 SP1 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2008 SP2 (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'SP2', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2008 SP2 (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'SP2', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2003 Standard R2 SP2 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2003 R2 SP2 VL', 'Standard', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2003 Standard R2 SP2 VL (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2003 R2 SP2 VL', 'Standard', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
                                     }
                                 ]
                             }
@@ -2270,7 +2989,7 @@
                         target.appendChild(document.createTextNode(node.nodeValue));
                     } else if (node.nodeType === Node.ELEMENT_NODE) {
                         const tagName = node.tagName.toLowerCase();
-                        if (['b', 'strong', 'br', 'span', 'i', 'p'].includes(tagName)) {
+                        if (['b', 'strong', 'br', 'span', 'i', 'p', 'ul', 'ol', 'li', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tagName)) {
                             const newEl = document.createElement(tagName);
                             sanitizeAndAppend(node, newEl);
                             target.appendChild(newEl);
@@ -2433,6 +3152,56 @@
             return card;
         }
 
+function createDetailsElement(title, html, extraClass = '') {
+            const details = document.createElement('details');
+            details.className = 'wizard-details' + (extraClass ? ' ' + extraClass : '');
+            const summary = document.createElement('summary');
+            summary.textContent = title;
+            const body = document.createElement('div');
+            body.className = 'wizard-details-body';
+            setSafeHTML(body, html);
+            details.appendChild(summary);
+            details.appendChild(body);
+            return details;
+        }
+
+        function appendCleanInstallSuggestion(container, arch) {
+            const item = pickFromData('Чистая установка Windows', arch);
+            if (!item) return;
+
+            const card = document.createElement('div');
+            card.className = 'search-result-item';
+            card.style.marginTop = '15px';
+            card.style.borderLeft = '4px solid var(--btn-primary-bg)';
+
+            const header = document.createElement('div');
+            header.className = 'search-result-header';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'search-result-title';
+            titleSpan.textContent = `✨ Чистая установка без мусора — autounattend.xml (${arch})`;
+            header.appendChild(titleSpan);
+
+            header.appendChild(createActionButtons(`autounattend.xml (${arch})`, item.url, item.path));
+            card.appendChild(header);
+
+            const note = document.createElement('div');
+            note.className = 'usb-desc-text';
+            note.textContent = 'Файл ответов устанавливает Windows в полуавтоматическом режиме без предустановленного хлама. Просто скопируйте его в корень загрузочной флешки рядом с setup.exe.';
+            card.appendChild(note);
+
+            const warn = document.createElement('div');
+            warn.className = 'wizard-warn-box';
+            warn.textContent = '⚠️ Подходит только для обычных Windows 10 и 11 (UUP dump и MSDN / VLSC). Не совместим со сборками rgadguard, редакциями Enterprise / LTSC и Windows Server.';
+            card.appendChild(warn);
+
+            if (sourceDescs['Чистая установка Windows']) {
+                card.appendChild(createDetailsElement('Подробная инструкция и просмотр настроек', sourceDescs['Чистая установка Windows']));
+            }
+
+            container.appendChild(card);
+        }
+
         function renderWizard() {
             main.innerHTML = '';
             const tree = getWizardTree();
@@ -2472,7 +3241,7 @@
                 descDiv.style.display = 'block';
                 main.appendChild(descDiv);
             }
-            
+
             if (node.results) {
                 const qBox = document.createElement('div');
                 qBox.className = 'wizard-question-box';
@@ -2486,6 +3255,20 @@
                 qBox.appendChild(qSub);
                 main.appendChild(qBox);
 
+                if (node.introNote) {
+                    const introDiv = document.createElement('div');
+                    introDiv.className = 'desc';
+                    setSafeHTML(introDiv, node.introNote);
+                    introDiv.style.display = 'block';
+                    main.appendChild(introDiv);
+                }
+
+                if (Array.isArray(node.topDetails)) {
+                    node.topDetails.forEach(d => {
+                        main.appendChild(createDetailsElement(d.title, d.html, 'top-block'));
+                    });
+                }
+
                 node.results.forEach(res => {
                     if (!res.item) return;
                     const card = document.createElement('div');
@@ -2493,7 +3276,8 @@
 
                     if (res.badge) {
                         const badge = document.createElement('div');
-                        badge.className = 'wizard-result-badge' + (res.alt ? ' alt' : '');
+                        const typeClass = res.badgeType ? ' ' + res.badgeType : (res.alt ? ' alt' : '');
+                        badge.className = 'wizard-result-badge' + typeClass;
                         badge.textContent = res.badge;
                         card.appendChild(badge);
                     }
@@ -2516,8 +3300,32 @@
                         card.appendChild(note);
                     }
 
+                    if (res.warn) {
+                        const warn = document.createElement('div');
+                        warn.className = 'wizard-warn-box';
+                        warn.textContent = res.warn;
+                        card.appendChild(warn);
+                    }
+
+                    if (res.details) {
+                        const list = Array.isArray(res.details) ? res.details : [res.details];
+                        list.forEach(d => card.appendChild(createDetailsElement(d.title, d.html)));
+                    }
+
                     main.appendChild(card);
                 });
+
+                if (Array.isArray(node.bottomDetails)) {
+                    node.bottomDetails.forEach(d => {
+                        const el = createDetailsElement(d.title, d.html, 'top-block');
+                        el.style.marginTop = '14px';
+                        main.appendChild(el);
+                    });
+                }
+
+                if (node.cleanInstallArch) {
+                    appendCleanInstallSuggestion(main, node.cleanInstallArch);
+                }
 
                 if (node.usbHint) {
                     appendUsbSuggestion(main, ['Windows', node.usbHint]);
@@ -2566,7 +3374,7 @@
 
                 if (opt.badge) {
                     const badge = document.createElement('span');
-                    badge.className = 'wizard-badge';
+                    badge.className = 'wizard-badge' + (opt.badgeType ? ' ' + opt.badgeType : '');
                     badge.textContent = opt.badge;
                     top.appendChild(badge);
                 }
