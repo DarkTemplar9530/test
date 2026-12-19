@@ -392,7 +392,14 @@
         .btn-green { background-color: var(--btn-green-bg); }
         .btn-green:hover { background-color: var(--btn-green-hover); }
 
-        @media (max-width: 600px) {
+	@media (max-width: 600px) {
+            body {
+                margin-top: 16px;
+                padding-top: 56px;
+            }
+            h1 {
+                font-size: 24px;
+            }
             .wizard-grid { grid-template-columns: 1fr; }
             .ui-mode-bar { justify-content: center; }
             .search-result-header { flex-direction: column; align-items: center; gap: 10px; }
@@ -502,6 +509,14 @@
         .btn-danger-confirm { background-color: #d83b01 !important; color: white !important; border-color: #d83b01 !important; }
         .step-header { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; margin-bottom: 2px; font-size: 13px; color: var(--path-color); font-weight: 600; }
         .toolbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+	@media (max-width: 600px) {
+            #theme-toggle {
+                top: 12px;
+                right: 12px;
+                width: 42px;
+                height: 42px;
+            }
+        }
         .toolbar-btn {
             background: none;
             border: 1px solid var(--item-border);
@@ -584,7 +599,7 @@
                         </svg>
                     </div>
                     <div class="ui-option-title">Продвинутый (Списки)</div>
-                    <div class="ui-option-desc">Ручной выбор по всем параметрам: MSDN, UUP dump, rg, LTSC, Server и конкретные версии сборок.</div>
+                    <div class="ui-option-desc">Ручной выбор по всем параметрам: MSDN, UUP dump, rgadguard, LTSC, Server и конкретные версии сборок.</div>
                 </button>
             </div>
         </div>
@@ -668,13 +683,13 @@
 
     const data = {
             "Windows": {
-                "Оригинальные образы Windows [MSDN & VLSC] (15.12.2026)": {
+                "Оригинальные образы Windows [MSDN & VLSC] (21.12.2026)": {
                     "Windows XP": {
                         "32-bit": {
-                            "Windows XP SP3 Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/EpFEw76fsqiPPQ"
+                            "Windows XP SP3 Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/EpFEw76fsqiPPQ"
                         },
                         "64-bit": {
-                            "Windows XP SP2 Pro Volume [64-bit] [English]": "https://disk.yandex.ru/d/LCkIaGJeSoeeYw"
+                            "Windows XP SP2 Pro VL [64-bit] [English]": "https://disk.yandex.ru/d/LCkIaGJeSoeeYw"
                         }
                     },
                     "Windows Vista SP2": {
@@ -705,12 +720,12 @@
                             }
                         },
                         "Русский (Обновлено в мае 2011)": {
-                            "Professional Volume": {
+                            "Pro VL": {
                                 "32-bit": {
-                                    "Windows 7 SP1 U Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/CrKcHknkdWYDtw"
+                                    "Windows 7 SP1 U Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/CrKcHknkdWYDtw"
                                 },
                                 "64-bit": {
-                                    "Windows 7 SP1 U Pro Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/zmip0jnofzgA8w"
+                                    "Windows 7 SP1 U Pro VL [64-bit] [Русский]": "https://disk.yandex.ru/d/zmip0jnofzgA8w"
                                 }
                             },
                             "Ultimate": {
@@ -741,12 +756,12 @@
                     },
                     "Windows 7 SP1 + UpdatePack7R2": {
                         "22.2.10": {
-                            "Professional Volume": {
+                            "Pro VL": {
                                 "32-bit": {
-                                    "Windows 7 SP1 U Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/GZq93CV-_j_xJg"
+                                    "Windows 7 SP1 U Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/GZq93CV-_j_xJg"
                                 },
                                 "64-bit": {
-                                    "Windows 7 SP1 U Pro Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/cI285kQH1miH5Q"
+                                    "Windows 7 SP1 U Pro VL [64-bit] [Русский]": "https://disk.yandex.ru/d/cI285kQH1miH5Q"
                                 }
                             },
                             "Все Редакции": {
@@ -765,17 +780,17 @@
                                     "Windows 7 SP1 U Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/JPuF5hRvbKXEqQ"
                                 }
                             },
-                            "Server 2008 R2 SP1 Volume": {
-                                "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/_p7_Izc0h-rL5Q"
+                            "Server 2008 R2 SP1 VL": {
+                                "Windows Server 2008 R2 SP1 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/_p7_Izc0h-rL5Q"
                             }
                         },
                         "26.1.15": {
-                            "Professional Volume": {
+                            "Pro VL": {
                                 "32-bit": {
-                                    "Windows 7 SP1 U Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/6DPNU-Q5JAdP6Q"
+                                    "Windows 7 SP1 U Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/6DPNU-Q5JAdP6Q"
                                 },
                                 "64-bit": {
-                                    "Windows 7 SP1 U Pro Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/d1KhyNnHjU6eeA"
+                                    "Windows 7 SP1 U Pro VL [64-bit] [Русский]": "https://disk.yandex.ru/d/d1KhyNnHjU6eeA"
                                 }
                             },
                             "Все Редакции": {
@@ -794,8 +809,8 @@
                                     "Windows 7 SP1 U Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/pNTJ4wW3Sj-E3w"
                                 }
                             },
-                            "Server 2008 R2 SP1 Volume": {
-                                "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/PMaakz7eI7frhg"
+                            "Server 2008 R2 SP1 VL": {
+                                "Windows Server 2008 R2 SP1 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/PMaakz7eI7frhg"
                             }
                         }
                     },
@@ -808,12 +823,12 @@
                                 "Windows 8 Home & Pro [64-bit] [Русский]": "https://disk.yandex.ru/d/nHf9eUg6KW3pWQ"
                             }
                         },
-                        "Professional Volume": {
+                        "Pro VL": {
                             "32-bit": {
-                                "Windows 8 Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/QXXv6VkQmLFslA"
+                                "Windows 8 Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/QXXv6VkQmLFslA"
                             },
                             "64-bit": {
-                                "Windows 8 Pro Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/doK-3lpxLGF2iw"
+                                "Windows 8 Pro VL [64-bit] [Русский]": "https://disk.yandex.ru/d/doK-3lpxLGF2iw"
                             }
                         },
                         "Enterprise": {
@@ -826,12 +841,12 @@
                         }
                     },
                     "Windows 8.1 UP3": {
-                        "Home Single Language (HSL)": {
+                        "HSL": {
                             "32-bit": {
-                                "Windows 8.1 UP3 Home Single Language [32-bit] [Русский]": "https://disk.yandex.ru/d/Djk1EzaR6HM4ng"
+                                "Windows 8.1 UP3 HSL [32-bit] [Русский]": "https://disk.yandex.ru/d/Djk1EzaR6HM4ng"
                             },
                             "64-bit": {
-                                "Windows 8.1 UP3 Home Single Language [64-bit] [Русский]": "https://disk.yandex.ru/d/NE05zQtlPf0aWg"
+                                "Windows 8.1 UP3 HSL [64-bit] [Русский]": "https://disk.yandex.ru/d/NE05zQtlPf0aWg"
                             }
                         },
                         "Home & Pro": {
@@ -842,12 +857,12 @@
                                 "Windows 8.1 UP3 Home & Pro [64-bit] [Русский]": "https://disk.yandex.ru/d/ToV9KcKoLpClIA"
                             }
                         },
-                        "Professional Volume": {
+                        "Pro VL": {
                             "32-bit": {
-                                "Windows 8.1 UP3 Pro Volume [32-bit] [Русский]": "https://disk.yandex.ru/d/Erc9y_3lBPZMhA"
+                                "Windows 8.1 UP3 Pro VL [32-bit] [Русский]": "https://disk.yandex.ru/d/Erc9y_3lBPZMhA"
                             },
                             "64-bit": {
-                                "Windows 8.1 UP3 Pro Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/R15L7Qq3kLJAAQ"
+                                "Windows 8.1 UP3 Pro VL [64-bit] [Русский]": "https://disk.yandex.ru/d/R15L7Qq3kLJAAQ"
                             }
                         },
                         "Enterprise": {
@@ -856,6 +871,22 @@
                             },
                             "64-bit": {
                                 "Windows 8.1 UP3 Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/UQ9YM48L7HyHPw"
+                            }
+                        },
+                        "Embedded Industry Pro": {
+                            "32-bit": {
+                                "Windows 8.1 UP3 Embedded Industry Pro [32-bit] [Русский]": "https://disk.yandex.ru/d/8TnztPA0w-IPYQ"
+                            },
+                            "64-bit": {
+                                "Windows 8.1 UP3 Embedded Industry Pro [64-bit] [Русский]": "https://disk.yandex.ru/d/Kck5W6qXAN84HA"
+                            }
+                        },
+                        "Embedded IndustryE": {
+                            "32-bit": {
+                                "Windows 8.1 UP3 Embedded IndustryE [32-bit] [Русский]": "https://disk.yandex.ru/d/FO1VJ7BcUZc_-g"
+                            },
+                            "64-bit": {
+                                "Windows 8.1 UP3 Embedded IndustryE [64-bit] [Русский]": "https://disk.yandex.ru/d/cb5m2FI_V1D_9w"
                             }
                         }
                     },
@@ -1048,6 +1079,14 @@
                                 "64-bit": {
                                     "Windows Server 2003 Enterprise R2 SP2 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/XXskWshboaQFUg"
                                 }
+                            },
+                            "Datacenter": {
+                                "32-bit": {
+                                    "Windows Server 2003 Datacenter R2 SP2 VL [32-bit] [Русский]": "https://disk.yandex.ru/d/78LEZBs_DkoQIg"
+                                },
+                                "64-bit": {
+                                    "Windows Server 2003 Datacenter R2 SP2 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/5kXanOX2qM3Upw"
+                                }
                             }
                         },
                         "Server 2008": {
@@ -1059,20 +1098,20 @@
                                     "Windows Server 2008 SP2 [64-bit] [Русский]": "https://disk.yandex.ru/d/sPXl_sD3JphW6A"
                                 }
                             },
-                            "R2 SP1 Volume": {
-                                "Windows Server 2008 R2 SP1 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/EN3griI5If-idQ"
+                            "R2 SP1 VL": {
+                                "Windows Server 2008 R2 SP1 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/EN3griI5If-idQ"
                             }
                         },
                         "Server 2012": {
-                            "Volume": {
-                                "Windows Server 2012 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/tntEOy5gZXe-jg"
+                            "VL": {
+                                "Windows Server 2012 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/tntEOy5gZXe-jg"
                             },
-                            "R2 UP3 Volume": {
-                                "Windows Server 2012 R2 UP3 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/68YP2jsQh1sV6w"
+                            "R2 UP3 VL": {
+                                "Windows Server 2012 R2 UP3 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/68YP2jsQh1sV6w"
                             }
                         },
-                        "Server 2016": {
-                            "Windows Server 2016 Volume [64-bit] [Русский]": "https://disk.yandex.ru/d/1WAMYqFfW7NmXw"
+                        "Server 2016 VL": {
+                            "Windows Server 2016 VL [64-bit] [Русский]": "https://disk.yandex.ru/d/1WAMYqFfW7NmXw"
                         },
                         "Server 2019": {
                             "Windows Server 2019 [64-bit] [Русский]": "https://disk.yandex.ru/d/LKOIIOm33KCfpQ"
@@ -1099,21 +1138,11 @@
                     },
                     "Windows 11": {
                         "21H2": {
-                            "Home, HSL": {
-                                "64-bit": {
-                                    "Windows 11 21H2 Home, HSL [64-bit] [Русский]": "https://disk.yandex.ru/d/1n12kBoZ3X64lA"
-                                },
-                                "ARM64": {
-                                    "Windows 11 21H2 Home, HSL [ARM64] [Русский]": "https://disk.yandex.ru/d/nqho9T0jQudXIg"
-                                }
+                            "64-bit": {
+                                "Windows 11 21H2 Все редакции [64-bit] [Русский]": "https://disk.yandex.ru/d/Gq1gIMzMP7vtDQ"
                             },
-                            "Pro, Education, Enterprise": {
-                                "64-bit": {
-                                    "Windows 11 21H2 Pro, Education, Enterprise [64-bit] [Русский]": "https://disk.yandex.ru/d/HQ4tnOXBBR2aUA"
-                                },
-                                "ARM64": {
-                                    "Windows 11 21H2 Pro, Education, Enterprise [ARM64] [Русский]": "https://disk.yandex.ru/d/BNZ1T-JD1kNiCA"
-                                }
+                            "ARM64": {
+                                "Windows 11 21H2 Все редакции [ARM64] [Русский]": "https://disk.yandex.ru/d/8sPaSJPw1bWbLg"
                             }
                         },
                         "23H2": {
@@ -1157,12 +1186,8 @@
                             "Windows Server 2025 (24H2) [64-bit] [Русский]": "https://disk.yandex.ru/d/RLG76WSubW-CRA"
                         },
                         "Insider Preview": {
-                            "64-bit": {
-                                "Windows Server Insider Preview [64-bit] [Русский]": "https://disk.yandex.ru/d/Uqp60lAWWES4IA"
-                            },
-                            "ARM64": {
-                                "Windows Server Insider Preview [ARM64] [Русский]": "https://disk.yandex.ru/d/48W9gTkxLM0X5Q"
-                            }
+                            "Windows Server 2028 Insider Preview [64-bit] [Русский]": "https://disk.yandex.ru/d/Uqp60lAWWES4IA",
+                            "Windows Server 2025 (24H2) Insider Preview [ARM64] [Русский]": "https://disk.yandex.ru/d/48W9gTkxLM0X5Q"
                         }
                     }
                 },
@@ -1234,7 +1259,7 @@
                         },
                         "23H2": {
                             "64-bit": {
-                                "Windows 11 23H2 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/EYNI3CAU2r_5dg"
+                                "Windows 11 23H2 [64-bit] [Русский]": "https://disk.yandex.ru/d/EYNI3CAU2r_5dg"
                             },
                             "ARM64": {
                                 "Windows 11 23H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/E1UjRvSqoTewpQ"
@@ -1253,7 +1278,7 @@
                                 "Windows 11 26H2 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/Ju_cZbDzvCOToQ"
                             },
                             "ARM64": {
-                                "Windows 11 26H2 [ARM64] [Русский & English]": "https://disk.yandex.ru/d/gjcNnNCSMz7Uew"
+                                "Windows 11 26H2 [ARM64] [Русский]": "https://disk.yandex.ru/d/gjcNnNCSMz7Uew"
                             }
                         }
                     },
@@ -1473,12 +1498,24 @@
             k.forEach(x => { if (typeof o[x] === 'object') checkOrder(o[x], p.concat(x)); });
         })(data, []);
 
-        const RU_KEYS = 'йцукенгшщзхъфывапролджэячсмитьбю', EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,.";
+	const RU_KEYS = 'йцукенгшщзхъфывапролджэячсмитьбю', EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,.";
         const OFFICE_YEARS = [2007, 2010, 2013, 2016, 2019, 2021, 2024];
+        const WORD_SEP = '[\\s\\[\\]\\(\\)\\-_,\\/&+]';
+        const exactTokens = new Set(['pro', 'vl', 'xp', 'iot', 'hsl', 'mas', 'ltsc', 'ltsb']);
+
         function toEn(s) { return [...s].map(c => EN_KEYS[RU_KEYS.indexOf(c)] ?? c).join(''); }
-        function splitDigits(s) { return s.replace(/([a-zа-я])(\d)/g, '$1 $2').replace(/(\d)([a-zа-я])/g, '$1 $2'); }
         function stripDates(s) { return s.replace(/\s*\(\d{2}\.\d{2}\.\d{4}\)/g, ''); }
+        function stripParentHints(segment) {
+            return stripDates(segment)
+                .replace(/\s*\(VPN,\s*Proxy,\s*zapret\)/gi, '')
+                .replace(/\s*\+\s*tiny11builder\s*&\s*nano11builder/gi, '');
+        }
         function expandYears(s) { return s.replace(/(20\d\d)-(20\d\d)/g, (m, a, b) => m + ' ' + OFFICE_YEARS.filter(y => y >= +a && y <= +b).join(' ')); }
+        function normalizeQuery(q) {
+            return q
+                .replace(/(^|[\s\[\]\(\)\-_,\/&+])(windows|win|виндовс|виндоус|винда|вин|office|офис|server|сервер)(?=\d|xp|хр)/gi, '$1$2 ')
+                .replace(/(^|[\s\[\]\(\)\-_,\/&+])(32|64)\s*bit(?=$|[\s\[\]\(\)\-_,\/&+])/gi, '$1$2-bit');
+        }
 
         const sourceDescs = {
         "Оригинальные образы Windows": "Самые последние официальные, оригинальные сборки, созданные Microsoft. Сборки MSDN обновляются каждый 3-й вторник месяца, VLSC – каждый 4-й понедельник месяца.",
@@ -1495,13 +1532,20 @@
         const editionDesc = "Если нужна редакция «Домашняя (Home / HSL)», то выбираем «Consumer Editions», если – «Корпоративная (Enterprise)» – «Business Editions». Для редакции «Профессиональная (Pro)» разницы как таковой нет, но если у вас была ранее активирована Windows 10/11 Pro «Consumer Editions», то при переходе на «Business Editions» активировать Windows нужно будет заново. В любом случае, проблем с активацией не будет ни у одной из сборок. Устанавливать можно любую.";
         const usbDesc = "Различные инструменты для записи ISO-образов Windows на USB-накопитель. Вы можете выбрать любой из имеющихся инструментов для дальнейшей работы. Представлено несколько вариантов, однако это не обязывает вас скачивать их все – это просто список на выбор. Rufus – самая простая программа в использовании, рекомендуется для разовой записи одного образа. Flashr – нужна, если вы не хотите заморачиваться с выбором между MBR, GPT и не понимаете, что это. Ventoy – позволяет хранить на USB-накопителе сразу несколько различных образов, подойдёт для мультизагрузочных носителей. FlashBoot Pro – подойдёт в случае, если у вас возникают проблемы с отсутствующими драйверами при установке Windows 7.";
 
-        const flatData = [];
+	const flatData = [];
         const generateIndex = (obj, currentPath) => {
             for (const key in obj) {
                 const val = obj[key];
                 const newPath = [...currentPath, key];
                 if (typeof val === 'string') {
-                    flatData.push({ path: newPath, url: val, searchText: expandYears(stripDates(newPath.join(' '))).toLowerCase() });
+                    const parentText = newPath.slice(0, -1).map(stripParentHints).join(' ');
+                    const titleText = stripDates(key);
+                    flatData.push({
+                        path: newPath,
+                        url: val,
+                        titleSearch: expandYears(titleText).toLowerCase(),
+                        searchText: expandYears((parentText + ' ' + titleText).trim()).toLowerCase()
+                    });
                 } else {
                     generateIndex(val, newPath);
                 }
@@ -1509,10 +1553,20 @@
         };
         generateIndex(data, []);
 
-        function getSubNode(obj, matchStr) {
+	function getSubNode(obj, matchStr) {
             if (!obj || typeof obj !== 'object') return null;
-            const foundKey = Object.keys(obj).find(k => k === matchStr || k.startsWith(matchStr) || k.includes(matchStr));
+            const keys = Object.keys(obj);
+            const foundKey =
+                keys.find(k => k === matchStr) ||
+                keys.find(k => k.startsWith(matchStr)) ||
+                keys.find(k => k.includes(matchStr));
             return foundKey ? { key: foundKey, val: obj[foundKey] } : null;
+        }
+        function getLatestWin7Pack() {
+            const up7 = getSubNode(getSubNode(data['Windows'], 'Оригинальные образы Windows')?.val, 'Windows 7 SP1 + UpdatePack7R2')?.val;
+            if (!up7) return '26.1.15';
+            const vers = Object.keys(up7);
+            return vers[vers.length - 1] || '26.1.15';
         }
         function pickFromData(...steps) {
             let cur = data;
@@ -1545,6 +1599,7 @@
             const latestRg11 = getLatestWin11Ver('Windows by rgadguard');
             const latestMsdn11 = getLatestWin11Ver('Оригинальные образы Windows');
             const latestUup11 = getLatestWin11Ver('Windows by UUP dump');
+            const latestUp7 = getLatestWin7Pack();
 
             return {
                 question: "Что вам нужно сделать?",
@@ -1725,15 +1780,15 @@
                                         title: "Windows 7 SP1 (со всеми обновлениями)",
                                         desc: "Включает встроенные обновления UpdatePack7R2 и все редакции (Домашняя, Pro, Максимальная)",
                                         usbHint: "Windows 7",
-                                        results: [
+					results: [
                                             {
-                                                badge: "🏆 Windows 7 SP1 (64-bit — для 4 ГБ ОЗУ и больше, обновления 25.9.10)",
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', '25.9.10', 'Все Редакции', '64-bit')
+                                                badge: `🏆 Windows 7 SP1 (64-bit — для 4 ГБ ОЗУ и больше, обновления ${latestUp7})`,
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '64-bit')
                                             },
                                             {
-                                                badge: "📟 Windows 7 SP1 (32-bit — если памяти меньше 4 ГБ, обновления 25.9.10)",
+                                                badge: `📟 Windows 7 SP1 (32-bit — если памяти меньше 4 ГБ, обновления ${latestUp7})`,
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', '25.9.10', 'Все Редакции', '32-bit')
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '32-bit')
                                             }
                                         ]
                                     },
@@ -1774,9 +1829,9 @@
                                                 item: pickFromData('Windows', 'Windows by rgadguard', 'Windows XP SP3')
                                             },
                                             {
-                                                badge: "💿 Оригинальная Windows XP SP3 Pro Volume (32-bit, MSDN)",
+                                                badge: "💿 Оригинальная Windows XP SP3 Pro VL (32-bit, MSDN)",
                                                 alt: true,
-                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows XP', '32-bit', 'SP3 Professional Volume')
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows XP', '32-bit')
                                             },
                                             {
                                                 badge: "💿 Оригинальная Windows Vista SP2 (64-bit, MSDN)",
@@ -2182,13 +2237,27 @@
         function escapeRegExp(string) { return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
         function safeUrl(url) { return (url && /^https?:\/\//i.test(url)) ? url : '#'; }
 
-        function createSafeHighlightedHTML(text, tokens) {
-            const validTokens = tokens.filter(t => t.length > 0 && t.trim() !== '');
-            if (!validTokens.length) return escapeAttr(text);
-            validTokens.sort((a, b) => b.length - a.length);
-            const pattern = validTokens.map(escapeRegExp).join('|');
-            const regex = new RegExp(`(${pattern})`, 'gi');
-            return text.split(regex).map((part, index) => index % 2 === 1 ? '<b>' + escapeAttr(part) + '</b>' : escapeAttr(part)).join('');
+	function createSafeHighlightedHTML(text, tokens) {
+            const valid = [...new Set(tokens.filter(t => t && t.trim()))].sort((a, b) => b.length - a.length);
+            if (!valid.length) return escapeAttr(text);
+
+            const pattern = valid.map(t => {
+                const esc = escapeRegExp(t);
+                return exactTokens.has(t.toLowerCase()) ? `${esc}(?=$|${WORD_SEP}|\\.)` : esc;
+            }).join('|');
+            const regex = new RegExp(`(^|${WORD_SEP})(${pattern})`, 'gi');
+
+            let result = '';
+            let lastIndex = 0;
+            let m;
+            while ((m = regex.exec(text)) !== null) {
+                result += escapeAttr(text.slice(lastIndex, m.index + m[1].length));
+                result += '<b>' + escapeAttr(m[2]) + '</b>';
+                lastIndex = regex.lastIndex;
+                if (m[0].length === 0) regex.lastIndex++;
+            }
+            result += escapeAttr(text.slice(lastIndex));
+            return result;
         }
 
         function setSafeHTML(element, htmlString) {
@@ -2456,7 +2525,7 @@
 
                 const footer = document.createElement('div');
                 footer.className = 'wizard-footer-switch';
-                footer.innerHTML = 'Нужна другая версия (например, 23H2/24H2) или особая редакция? ';
+                footer.innerHTML = 'Нужна другая версия (например, 23H2/26H1) или особая редакция? ';
                 const switchBtn = document.createElement('button');
                 switchBtn.type = 'button';
                 switchBtn.className = 'wizard-link-btn';
@@ -2526,37 +2595,105 @@
             main.appendChild(grid);
         }
 
-        const searchAliases = {
-            "win": "windows", "цш": "windows", "цшт": "windows", "цштвщцы": "windows",
-            "винда": "windows", "виндовс": "windows", "виндоус": "windows",
-            "winxp": "windows xp", "win7": "windows 7", "win8": "windows 8",
-            "win8.1": "windows 8.1", "win10": "windows 10", "win11": "windows 11",
-            "виндаxp": "windows xp", "винда7": "windows 7", "винда8": "windows 8",
-            "винда8.1": "windows 8.1", "винда10": "windows 10", "винда11": "windows 11",
-            "виндовсxp": "windows xp", "виндовс7": "windows 7", "виндовс8": "windows 8",
-            "виндовс8.1": "windows 8.1", "виндовс10": "windows 10", "виндовс11": "windows 11",
-            "виндоусxp": "windows xp", "виндоус7": "windows 7", "виндоус8": "windows 8",
-            "виндоус8.1": "windows 8.1", "виндоус10": "windows 10", "виндоус11": "windows 11",
-            "цшт7": "windows 7", "цшт8": "windows 8", "цшт8.1": "windows 8.1",
-            "цшт10": "windows 10", "цшт11": "windows 11", "цштвщцы7": "windows 7",
-            "цштвщцы8": "windows 8", "цштвщцы8.1": "windows 8.1", "цштвщцы10": "windows 10",
-            "цштвщцы11": "windows 11", "uup": "uup dump", "ггз": "uup dump",
-            "rg": "rgadguard", "кп": "rgadguard", "rat": "ratiborus", "кфе": "ratiborus",
-            "64": "64-bit", "x64": "64-bit", "ч64": "64-bit", "32": "32-bit", "x86": "32-bit", "ч86": "32-bit",
-            "arm": "arm64", "фкь": "arm64", "pro": "professional", "зкщ": "professional",
-            "ent": "enterprise", "уте": "enterprise", "vl": "volume", "мд": "volume",
-            "of": "office", "ща": "office", "офис": "office",
-            "word": "office", "ворд": "office", "excel": "office", "эксель": "office",
-            "powerpoint": "office", "outlook": "office", "сервер": "server",
-            "aarch64": "arm64", "ltsc": "enterprise", "ltsb": "enterprise",
-            "rufus": "usb", "руфус": "usb", "ventoy": "usb", "вентой": "usb", "флешка": "usb"
+	const searchAliases = {
+            "win": "windows",
+            "вин": "windows",
+            "винда": "windows",
+            "виндовс": "windows",
+            "виндоус": "windows",
+            "хр": "xp",
+            "виста": "vista",
+            "сервер": "server",
+            "uup": "uup dump",
+            "ууп": "uup dump",
+            "рг": "rgadguard",
+            "ргадгуард": "rgadguard",
+            "ратиборус": "ratiborus",
+            "64": "64-bit",
+            "x64": "64-bit",
+            "х64": "64-bit",
+            "32": "32-bit",
+            "x86": "32-bit",
+            "х86": "32-bit",
+            "арм": "arm64",
+            "aarch64": "arm64",
+            "про": "pro",
+            "professional": "pro",
+            "профессиональная": "pro",
+            "домашняя": ["home", "hsl"],
+            "корпоративная": "enterprise",
+            "максимальная": "ultimate",
+            "vl": ["vl", "volume"],
+            "volume": ["volume", "vl"],
+            "англ": "english",
+            "офис": "office",
+            "ворд": "word",
+            "эксель": "excel",
+            "паверпоинт": "powerpoint",
+            "аутлук": "outlook",
+            "мак": "macos",
+            "макос": "macos",
+            "активатор": ["активировать", "активация"],
+            "активация": ["активация", "активировать"],
+            "активировать": ["активировать", "активация"],
+            "мас": "mas",
+            "кмс": "kms",
+            "флешка": "usb",
+            "флешку": "usb",
+            "руфус": "rufus",
+            "вентой": "ventoy",
+            "впн": "vpn",
+            "прокси": "proxy",
+            "телеграм": "telegram",
+            "тг": "telegram",
+            "дискорд": "discord",
+            "запрет": "zapret",
+            "андроид": "android",
+            "айфон": "ios"
         };
 
         let searchTimeout;
+
+        function makeTokenRegex(term) {
+            const esc = escapeRegExp(term);
+            const end = exactTokens.has(term) ? `(?=$|${WORD_SEP}|\\.)` : '';
+            return new RegExp(`(^|${WORD_SEP})${esc}${end}`, 'i');
+        }
+
+        function expandToken(t) {
+            const alias = searchAliases[t];
+            if (!alias) return [t];
+            return Array.isArray(alias) ? alias : [alias];
+        }
+
         function searchFor(q) {
-            const variants = q.split(/\s+/).filter(Boolean).map(t => [t, searchAliases[t]].filter(Boolean));
-            const groups = variants.map(v => v.map(x => new RegExp('(^|[\\s\\[\\]\\(\\)\\-_,])' + escapeRegExp(x), 'i')));
-            return { tokens: variants.flat(), results: flatData.filter(it => groups.every(g => g.some(rx => rx.test(it.searchText)))) };
+            const rawTokens = normalizeQuery(q).split(/\s+/).filter(Boolean);
+            if (!rawTokens.length) return { tokens: [], results: [] };
+
+            const groups = rawTokens.flatMap(t => {
+                const terms = expandToken(t);
+                const rxs = terms.map(makeTokenRegex);
+                if (/[а-яё]/i.test(t) && !flatData.some(it => rxs.some(rx => rx.test(it.searchText)))) {
+                    const enParts = normalizeQuery(toEn(t)).split(/\s+/).filter(Boolean);
+                    if (enParts.length) {
+                        return enParts.map(p => {
+                            const enTerms = expandToken(p);
+                            return { terms: enTerms, rxs: enTerms.map(makeTokenRegex) };
+                        });
+                    }
+                }
+                return [{ terms, rxs }];
+            });
+
+            const matched = flatData.filter(it => groups.every(g => g.rxs.some(rx => rx.test(it.searchText))));
+
+            matched.sort((a, b) => {
+                const aInTitle = groups.filter(g => g.rxs.some(rx => rx.test(a.titleSearch))).length;
+                const bInTitle = groups.filter(g => g.rxs.some(rx => rx.test(b.titleSearch))).length;
+                return bInTitle - aInTitle;
+            });
+
+            return { tokens: groups.flatMap(g => g.terms), results: matched };
         }
 
         function updateToolbar(path) {
@@ -2629,10 +2766,9 @@
                 selectionToolbar.style.display = 'none';
                 searchResultsContainer.style.display = 'block';
 
-                let found = null;
-                for (const cand of new Set([rawQuery, splitDigits(rawQuery), splitDigits(toEn(rawQuery))])) {
-                    found = searchFor(cand);
-                    if (found.results.length) break;
+		let found = searchFor(rawQuery);
+                if (!found.results.length && /[а-яё]/i.test(rawQuery)) {
+                    found = searchFor(toEn(rawQuery));
                 }
                 const tokens = found.tokens, results = found.results;
 
@@ -2684,17 +2820,26 @@
             }
         });
 
-        function appendUsbSuggestion(container, path) {
+	function appendUsbSuggestion(container, path) {
             if (path[0] !== 'Windows') return;
             let toolUrl = '';
             const toolName = 'Запись образа на USB-накопитель';
             const fullPath = path.join(' ');
 
-            if (fullPath.includes('Windows XP')) {
+            if (fullPath.includes('Windows XP') || fullPath.includes('Server 2003')) {
                 toolUrl = 'https://disk.yandex.ru/d/XLyO70kcB3hXGw';
-            } else if (fullPath.includes('Windows 7') || fullPath.includes('Windows Vista')) {
+            } else if (
+                fullPath.includes('Windows 7') ||
+                fullPath.includes('Windows Vista') ||
+                fullPath.includes('Server 2008')
+            ) {
                 toolUrl = 'https://disk.yandex.ru/d/AMAtqtojBumDoA';
-            } else if (fullPath.includes('Windows 8') || fullPath.includes('Windows 10') || fullPath.includes('Windows 11') || fullPath.includes('Windows Server')) {
+            } else if (
+                fullPath.includes('Windows 8') ||
+                fullPath.includes('Windows 10') ||
+                fullPath.includes('Windows 11') ||
+                fullPath.includes('Windows Server')
+            ) {
                 toolUrl = 'https://disk.yandex.ru/d/z97KEl-7laHO5Q';
             }
 
@@ -2750,7 +2895,7 @@
 
             if (typeof currentObj === 'string') {
                 const title = path.length > 0 ? path[path.length - 1] : "Перейти по ссылке";
-                container.appendChild(createDownloadCard(title, currentObj, true, path));
+                container.appendChild(createDownloadCard(title, currentObj, true, path.slice(0, -1)));
                 appendUsbSuggestion(container, [...path, title]);
                 return;
             }
@@ -2817,7 +2962,7 @@
                             selectionDescDiv.style.display = 'block';
                         }
                         const url = currentObj[val];
-                        resultContainer.appendChild(createDownloadCard(val, url, true, [...path, val]));
+                        resultContainer.appendChild(createDownloadCard(val, url, true, path));
                         appendUsbSuggestion(resultContainer, [...path, val]);
                         if (!isRestoringHash) resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     } else {
